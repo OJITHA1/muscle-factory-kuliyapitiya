@@ -49,18 +49,12 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .scene{width:100%;aspect-ratio:1/1;max-height:76svh}
 .gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}.gear.r{animation-direction:reverse;animation-duration:9s}
 @keyframes spin{to{transform:rotate(360deg)}}
-#arms{transform-box:view-box;transform-origin:250px 262px;animation:arm 2.2s ease-in-out infinite}
-#bar{animation:bar 2.2s ease-in-out infinite}#body{animation:bob 2.2s ease-in-out infinite}
-@keyframes arm{0%,100%{transform:scaleY(.45)}45%,60%{transform:scaleY(1)}}
-@keyframes bar{0%,100%{transform:translateY(46px)}45%,60%{transform:translateY(0)}}
-@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(0)}}
 .drop{animation:drip 2.2s ease-in infinite}@keyframes drip{0%,40%{opacity:0;transform:translateY(0)}60%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
 .spark{animation:spk 1.6s ease-out infinite}@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 .blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .lift{display:grid;gap:14px}.stage{position:relative;width:min(100%,76svh);margin:0 auto}
-.scene{--rep:2.2s}#arms,#bar,#body{animation-duration:var(--rep)!important}
 .gr{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.34,1.8,.64,1)}#legs{transform-origin:center bottom}#hips{transform-origin:center top}#abs{transition:opacity .7s}
-.grit,.d2{display:none}.heavy .grit,.heavy .d2{display:inline}.heavy .smile{display:none}.d2{animation-delay:.9s}
+.grit,.d2,.brow2{display:none}.strain .grit,.strain .d2,.strain .brow2{display:inline}.strain .smile,.strain .brow1{display:none}.d2{animation-delay:.9s}
 .pl{cursor:pointer;transform-box:fill-box;transform-origin:center}.pl:focus-visible{outline:none}.pl:focus-visible rect{stroke:#fff;stroke-width:3}
 .pl.in{animation:plIn .45s cubic-bezier(.34,1.6,.64,1)}@keyframes plIn{from{transform:translateX(var(--dx)) scale(.4);opacity:0}}
 .pl.off{animation:plOff .5s ease-in forwards;pointer-events:none}@keyframes plOff{to{transform:translate(var(--dx),240px) rotate(var(--r));opacity:0}}
@@ -90,6 +84,10 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
   <svg class="scene" id="scene" viewBox="0 0 500 500" role="img" aria-label="Cartoon lifter pressing a barbell inside a glowing factory">
     <defs><radialGradient id="glow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4122" stop-opacity="0"/></radialGradient>
     <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34353c"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
+    <linearGradient id="skC" x1="0" x2="1"><stop offset="0" stop-color="#7a4627"/><stop offset=".25" stop-color="#b87a4e"/><stop offset=".52" stop-color="#dfa577"/><stop offset=".78" stop-color="#b87a4e"/><stop offset="1" stop-color="#7a4627"/></linearGradient>
+    <radialGradient id="skT" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#e6ad7e"/><stop offset=".55" stop-color="#c3855a"/><stop offset="1" stop-color="#83502d"/></radialGradient>
+    <radialGradient id="pec" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#f0bb8c"/><stop offset="1" stop-color="#b47649"/></radialGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
     <g id="g"><circle r="40" fill="none" stroke="#3a3b42" stroke-width="16" stroke-dasharray="10 9"/><circle r="30" fill="#2a2b31"/><circle r="9" fill="#141416"/></g></defs>
     <rect x="30" y="60" width="440" height="380" rx="24" fill="#1b1b1f"/>
     <path d="M30 150l80-50v50l80-50v50l80-50v50l80-50v50l120-60v-30H30z" fill="#232328"/>
@@ -98,33 +96,40 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
     <use href="#g" class="gear" x="0" y="0" transform="translate(90 210)"/><use href="#g" class="gear r" transform="translate(415 230) scale(.7)"/>
     <ellipse cx="250" cy="330" rx="200" ry="150" fill="url(#glow)"/>
     <rect x="30" y="400" width="440" height="40" fill="url(#fl)"/><rect x="30" y="398" width="440" height="6" fill="#ffcd1c"/>
-    <ellipse cx="250" cy="402" rx="110" ry="12" fill="#0007"/>
-    <g id="body">
-      <g id="legs" class="gr"><path d="M216 366L247 366L238 393L214 393Z" fill="#c98b5e"/><path d="M253 366L284 366L286 393L262 393Z" fill="#c98b5e"/>
-        <path d="M226 372Q231 382 228 390M274 372Q269 382 272 390" stroke="#8a5530" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-      <g id="shL" class="gr"><path d="M207 389H239Q244 390 244 397V403H204Q202 395 207 389Z" fill="#f3f1ec"/><rect x="204" y="400" width="40" height="4" rx="2" fill="#ff4122"/><path d="M216 393h14" stroke="#c9ccd2" stroke-width="2"/></g>
-      <g id="shR" class="gr"><path d="M261 389H293Q298 395 296 403H256V397Q256 390 261 389Z" fill="#f3f1ec"/><rect x="256" y="400" width="40" height="4" rx="2" fill="#ff4122"/><path d="M270 393h14" stroke="#c9ccd2" stroke-width="2"/></g>
-      <g id="hips" class="gr"><path d="M222 334H278L287 371H257L250 356L243 371H213Z" fill="#ff4122"/><rect x="222" y="333" width="56" height="7" rx="2" fill="#141416"/><path d="M250 340V356" stroke="#c2210c" stroke-width="2"/></g>
-      <path d="M237 242H263L274 262H226Z" fill="#c98b5e"/>
-      <g id="torso" class="gr">
-        <path d="M205 262Q250 246 295 262L285 300Q279 322 276 337H224Q221 322 215 300Z" fill="#c98b5e"/>
-        <path d="M213 268Q232 260 249 267V291Q231 299 215 288Z" fill="#e3a877"/><path d="M287 268Q268 260 251 267V291Q269 299 285 288Z" fill="#e3a877"/>
-        <path d="M215 289Q232 300 249 292M285 289Q268 300 251 292M250 266V334M224 301Q232 316 229 333M276 301Q268 316 271 333" stroke="#8a5530" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <g id="abs" fill="#e3a877" stroke="#8a5530" stroke-width="1.6"><rect x="236" y="297" width="12" height="10" rx="4"/><rect x="252" y="297" width="12" height="10" rx="4"/><rect x="236" y="310" width="12" height="10" rx="4"/><rect x="252" y="310" width="12" height="10" rx="4"/><rect x="237" y="323" width="11" height="10" rx="4"/><rect x="252" y="323" width="11" height="10" rx="4"/></g>
-        <ellipse cx="209" cy="267" rx="15" ry="14" fill="#d4986a" stroke="#8a5530" stroke-width="2"/><ellipse cx="291" cy="267" rx="15" ry="14" fill="#d4986a" stroke="#8a5530" stroke-width="2"/>
-        <path d="M203 262q5-6 11-3M297 262q-5-6-11-3" stroke="#f0c296" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-      <circle cx="250" cy="222" r="30" fill="#c98b5e"/><path d="M220 214c2-22 56-26 60 0-14-8-44-8-60 0z" fill="#1a1414"/>
-      <ellipse class="blink" cx="240" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/><ellipse class="blink" cx="260" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/>
-      <path class="smile" d="M240 236q10 9 20 0" stroke="#1a1414" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path class="grit" d="M239 236h22v5h-22z" fill="#fff" stroke="#1a1414" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="231" cy="233" r="5" fill="#ff7b6b" opacity=".6"/><circle cx="269" cy="233" r="5" fill="#ff7b6b" opacity=".6"/>
-      <path class="drop" d="M280 206q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/><path class="drop d2" d="M222 210q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/>
-      <g id="arms" fill="#c98b5e" stroke="#8a5530" stroke-width="1.6">
-        <g id="aL" class="gr"><path d="M201 156Q199 180 203 205Q194 232 197 262H223Q227 232 216 205Q219 180 217 156Z"/><path d="M205 228Q212 214 220 226" fill="none"/><path d="M204 182q5 3 10 0" fill="none" stroke-width="1.2"/><circle cx="209" cy="153" r="9"/></g>
-        <g id="aR" class="gr"><path d="M299 156Q301 180 297 205Q306 232 303 262H277Q273 232 284 205Q281 180 283 156Z"/><path d="M295 228Q288 214 280 226" fill="none"/><path d="M296 182q-5 3-10 0" fill="none" stroke-width="1.2"/><circle cx="291" cy="153" r="9"/></g></g>
-      <g id="bar"><rect x="66" y="146" width="368" height="10" rx="5" fill="#cfd2d8"/>
-        <rect id="cL" x="155" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><rect id="cR" x="337" y="138" width="8" height="26" rx="2" fill="#8a8d95"/>
-        <g id="pL"></g><g id="pR"></g></g>
+    <ellipse id="shadow" cx="250" cy="401" rx="70" ry="7" fill="#000" opacity=".65" filter="url(#blur)"/>
+    <g id="rig" stroke-linejoin="round">
+      <g fill="url(#skC)"><path id="thL"/><path id="thR"/><path id="snL"/><path id="snR"/></g>
+      <path id="legDef" fill="none" stroke="#6e3d20" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+      <g id="shoeL"><path d="M-20 -13H12Q19 -12 19 -5V0H-22Q-24 -7 -20 -13Z" fill="#f3f1ec" stroke="#9a9da4"/><rect x="-22" y="-3" width="41" height="4" rx="2" fill="#ff4122"/><path d="M-12 -9h12" stroke="#c9ccd2" stroke-width="1.5"/></g>
+      <g id="shoeR"><g transform="scale(-1 1)"><path d="M-20 -13H12Q19 -12 19 -5V0H-22Q-24 -7 -20 -13Z" fill="#f3f1ec" stroke="#9a9da4"/><rect x="-22" y="-3" width="41" height="4" rx="2" fill="#ff4122"/><path d="M-12 -9h12" stroke="#c9ccd2" stroke-width="1.5"/></g></g>
+      <g id="up">
+        <path id="shorts" fill="#e8371b"/><path id="band" fill="#141416"/>
+        <path d="M243 170h14l2 20h-18z" fill="url(#skC)"/>
+        <path id="traps" fill="url(#skT)" stroke="#6e3d20" stroke-width="1"/>
+        <path id="torso" fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"/>
+        <path id="pecL" fill="url(#pec)"/><path id="pecR" fill="url(#pec)"/>
+        <path id="abs" fill="url(#pec)" stroke="#6e3d20" stroke-width="1.2"/>
+        <path id="defn" fill="none" stroke="#6e3d20" stroke-width="1.6" stroke-linecap="round"/>
+        <g id="head">
+          <ellipse cx="235.5" cy="164" rx="3" ry="5" fill="#b97c50"/><ellipse cx="264.5" cy="164" rx="3" ry="5" fill="#b97c50"/>
+          <path d="M236 154C236 139 264 139 264 154V166C264 178 257 184 250 184S236 178 236 166Z" fill="url(#skT)" stroke="#6e3d20" stroke-width="1"/>
+          <path d="M235.5 157C233 137 267 137 264.5 157C262 149 256 146 250 146S238 149 235.5 157Z" fill="#1c1512"/>
+          <path class="brow1" d="M240 155.5l7 .5M260 155.5l-7 .5" stroke="#1c1512" stroke-width="2" stroke-linecap="round"/>
+          <path class="brow2" d="M240 154l7 3M260 154l-7 3" stroke="#1c1512" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse class="blink" cx="243.5" cy="161" rx="2.2" ry="1.7" fill="#1c1512"/><ellipse class="blink" cx="256.5" cy="161" rx="2.2" ry="1.7" fill="#1c1512"/>
+          <path d="M250 162l-2 7 3 1" stroke="#8a5230" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path class="smile" d="M245 176q5 2 10 0" stroke="#6e3d20" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <g class="grit"><rect x="244.5" y="173.5" width="11" height="4.5" rx="1.5" fill="#fff" stroke="#6e3d20" stroke-width="1.2"/><path d="M244.5 175.7h11" stroke="#bbb" stroke-width=".8"/></g>
+          <path class="drop" d="M263 152q3 5 0 8q-3-3 0-8z" fill="#8fd3ff"/><path class="drop d2" d="M237 154q3 5 0 8q-3-3 0-8z" fill="#8fd3ff"/>
+        </g>
+      </g>
+      <g fill="url(#skC)"><path id="uaL"/><path id="uaR"/><path id="faL"/><path id="faR"/></g>
+      <g fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"><ellipse id="dlL"/><ellipse id="dlR"/></g>
+      <path id="armDef" fill="none" stroke="#6e3d20" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      <g id="bar"><path id="barP" stroke="#c9ccd3" stroke-width="6" stroke-linecap="round" fill="none"/><path id="barH" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
+        <g id="sideL"><rect id="cL" x="155" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><g id="pL"></g></g>
+        <g id="sideR"><rect id="cR" x="337" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><g id="pR"></g></g></g>
+      <g fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"><ellipse id="fsL"/><ellipse id="fsR"/></g>
     </g>
     <g fill="#ffcd1c"><circle class="spark" cx="140" cy="398" r="3" style="--x:-30px;--y:-40px"/><circle class="spark" cx="360" cy="398" r="3" style="--x:30px;--y:-46px;animation-delay:.5s"/><circle class="spark" cx="300" cy="398" r="2.5" style="--x:18px;--y:-30px;animation-delay:1s"/><circle class="spark" cx="190" cy="398" r="2.5" style="--x:-16px;--y:-34px;animation-delay:1.2s"/></g>
   </svg>
@@ -312,12 +317,9 @@ function plateSvg(k,i,x,side,cls){const p=PL[k];return `<g class="pl ${cls}" dat
 function draw(fresh){let l=155,r=345,a='',b='';
   stack.forEach((k,i)=>{const w=PL[k].w;l-=w+1;a+=plateSvg(k,i,l,-1,i===fresh?'in':'');b+=plateSvg(k,i,r,1,i===fresh?'in':'');r+=w+1;});
   pL.innerHTML=a;pR.innerHTML=b;grow();}
-function grow(){const side=stack.reduce((a,k)=>a+ +k,0),tot=BAR+side*2,m=Math.min(1,side*2/MAXLOAD);
-  document.getElementById('kg').textContent=tot;document.getElementById('mus').style.width=(10+m*90)+'%';
-  const set=(id,t)=>document.getElementById(id).style.transform=t;
-  set('torso',`scale(${1+.62*m},${1+.07*m})`);set('legs',`scaleX(${1+.4*m})`);set('hips',`scaleX(${1+.5*m})`);set('shL',`translateX(${-10*m}px)`);set('shR',`translateX(${10*m}px)`);document.getElementById('abs').style.opacity=(.3+.7*m).toFixed(2);
-  set('aL',`translateX(${-22*m}px) scaleX(${1+1.1*m})`);set('aR',`translateX(${22*m}px) scaleX(${1+1.1*m})`);
-  scene.style.setProperty('--rep',(2.2+1.4*m).toFixed(2)+'s');scene.classList.toggle('heavy',m>.55);}
+let mT=0;
+function grow(){const side=stack.reduce((a,k)=>a+ +k,0),tot=BAR+side*2;mT=Math.min(1,side*2/MAXLOAD);
+  $('kg').textContent=tot;$('mus').style.width=(10+mT*90)+'%';if(calm&&typeof frame==='function')requestAnimationFrame(frame);}
 function add(k){if(used()+PL[k].w+1>CAP){say('Bar is full! Strip some plates');return;}stack.push(k);draw(stack.length-1);}
 function flyThen(btn,k){if(calm){add(k);return;}
   const b=btn.getBoundingClientRect(),sz=b.width*.7;let done=0;
@@ -330,7 +332,67 @@ document.getElementById('rack').addEventListener('click',e=>{const b=e.target.cl
 function strip(i){i=+i;scene.querySelectorAll(`.pl[data-i="${i}"]`).forEach(g=>g.classList.add('off'));
   setTimeout(()=>{stack.splice(i,1);draw(-1);if(!stack.length)say('Just the bar. Load him up!');},calm?0:380);}
 scene.addEventListener('click',e=>{const g=e.target.closest('.pl');if(g&&!g.classList.contains('off'))strip(g.dataset.i);});
+const $=id=>document.getElementById(id);
 draw(-1);
+// ---- Lifter rig: IK arms, push-press cycle, bar whip ----
+let mS=0,mV=0,last=performance.now(),clock=0,tw=-9,prevP=0,running=true;
+const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+function limb(ax,ay,bx,by,wa,wb,bo,bi){const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,mx=(ax+bx)/2,my=(ay+by)/2,wm=(wa+wb)/4,co=wm+2*bo,ci=wm+2*bi;
+  return `M${P(ax+nx*wa/2,ay+ny*wa/2)}Q${P(mx+nx*co,my+ny*co)} ${P(bx+nx*wb/2,by+ny*wb/2)}A${(wb/2).toFixed(1)} ${(wb/2).toFixed(1)} 0 0 0 ${P(bx-nx*wb/2,by-ny*wb/2)}Q${P(mx-nx*ci,my-ny*ci)} ${P(ax-nx*wa/2,ay-ny*wa/2)}A${(wa/2).toFixed(1)} ${(wa/2).toFixed(1)} 0 0 0 ${P(ax+nx*wa/2,ay+ny*wa/2)}Z`;}
+function ik(sx,sy,hx,hy,l1,l2,out,w){const dx=hx-sx,dy=hy-sy,d=Math.max(Math.abs(l1-l2)+1,Math.min(Math.hypot(dx,dy),l1+l2-.01)),a=Math.atan2(dy,dx),B=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d));
+  const e1=[sx+l1*Math.cos(a+B),sy+l1*Math.sin(a+B)],e2=[sx+l1*Math.cos(a-B),sy+l1*Math.sin(a-B)];return e1[0]*out+e1[1]*w>e2[0]*out+e2[1]*w?e1:e2;}
+const rr=(x,y,w,h,r)=>`M${P(x+r,y)}h${(w-2*r).toFixed(1)}a${r} ${r} 0 0 1 ${r} ${r}v${(h-2*r).toFixed(1)}a${r} ${r} 0 0 1 -${r} ${r}h-${(w-2*r).toFixed(1)}a${r} ${r} 0 0 1 -${r} -${r}v-${(h-2*r).toFixed(1)}a${r} ${r} 0 0 1 ${r} -${r}Z`;
+const A=(id,k,v)=>$(id).setAttribute(k,v);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+  if(calm)mS=mT;else{const ac=140*(mT-mS)-15*mV;mV+=ac*dt;mS+=mV*dt;}
+  const m=Math.max(0,Math.min(1.08,mS)),c=250,side=stack.reduce((a,k)=>a+ +k,0);
+  const T=2.6+1.8*mT,p=calm?.56:(clock%T)/T;if((prevP<.5&&p>=.5)||p<prevP)tw=clock;prevP=p;
+  let k=0,dip=0;
+  if(p<.14)dip=7*Math.sin(Math.PI*p/.14);
+  else if(p<.5){const q=(p-.14)/.36;k=1-Math.pow(1-q,2+mT);}
+  else if(p<.66)k=1;
+  else{const q=(p-.66)/.34;k=1-(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2);}
+  const trem=(!calm&&p>=.5&&p<.66)?mT*1.4*Math.sin(clock*70):0;
+  scene.classList.toggle('strain',mT>.2&&p>.1&&p<.7);
+  const S=42+22*m,W=21+7*m,sy=197+dip,g=S+12,l1=50+2*m,l2=46;
+  const reach=Math.sqrt(Math.max(0,((l1+l2)*.97)**2-21**2)),low=sy-16,top=sy-reach,by=low+(top-low)*k+trem;
+  // upper body
+  A('up','transform',`translate(0 ${dip.toFixed(2)})`);
+  const br=1+.012*Math.sin(clock*2.2);
+  A('torso','d',`M${P(c-S,204)}C${P(c-S,192)} ${P(c-S*.45,186)} ${P(c,188)}C${P(c+S*.45,186)} ${P(c+S,192)} ${P(c+S,204)}C${P(c+S*.97,226)} ${P(c+W+8,244)} ${P(c+W,264)}L${P(c+W+2,290)}L${P(c-W-2,290)}L${P(c-W,264)}C${P(c-W-8,244)} ${P(c-S*.97,226)} ${P(c-S,204)}Z`);
+  A('traps','d',`M${P(c-8,174)}L${P(c+8,174)}C${P(c+12,186)} ${P(c+S*.5,187)} ${P(c+S*.72,196)}L${P(c-S*.72,196)}C${P(c-S*.5,187)} ${P(c-12,186)} ${P(c-8,174)}Z`);
+  const pec=sg=>`M${P(c+sg*1.5,198)}C${P(c+sg*S*.4,193*br)} ${P(c+sg*S*.8,197)} ${P(c+sg*S*.82,210)}C${P(c+sg*S*.72,227)} ${P(c+sg*S*.32,233)} ${P(c+sg*1.5,226)}Z`;
+  A('pecL','d',pec(-1));A('pecR','d',pec(1));
+  const aw=10+2*m;let ab='';[235,248,261].forEach(y=>{ab+=rr(c-1.5-aw,y,aw,11,4)+rr(c+1.5,y,aw,11,4)});A('abs','d',ab);
+  $('abs').style.opacity=(.35+.65*m).toFixed(2);$('defn').style.opacity=(.4+.5*m).toFixed(2);
+  let df=`M${c} 200V288`;[-1,1].forEach(sg=>{df+=`M${P(c+sg*S*.8,213)}C${P(c+sg*S*.6,230)} ${P(c+sg*S*.3,235)} ${P(c+sg*2,228)}M${P(c+sg*(W+3),244)}C${P(c+sg*(W-2),262)} ${P(c+sg*(W+2),276)} ${P(c+sg*(W-4),290)}M${P(c+sg*6,190)}Q${P(c+sg*S*.35,186)} ${P(c+sg*S*.7,193)}`;
+    for(let i=0;i<3;i++)df+=`M${P(c+sg*(S*.74-i*2),222+i*7)}l${(-sg*5).toFixed(1)} 3`;});
+  A('defn','d',df);
+  A('shorts','d',`M${P(c-W-3,286)}L${P(c+W+3,286)}L${P(c+W+13,326)}L${P(c+3,326)}L${P(c,312)}L${P(c-3,326)}L${P(c-W-13,326)}Z`);
+  A('band','d',`M${P(c-W-3,283)}h${(2*W+6).toFixed(1)}v6h-${(2*W+6).toFixed(1)}Z`);
+  // legs
+  const st=26+9*m,hx=W*.55+5,kx=st*.82+dip*.6,ky=352+dip*.55;let ld='';
+  A('thL','d',limb(c-hx,300+dip,c-kx,ky,34+14*m,18+5*m,4+6*m,2));A('thR','d',limb(c+hx,300+dip,c+kx,ky,34+14*m,18+5*m,2,4+6*m));
+  A('snL','d',limb(c-kx,ky,c-st,392,18+5*m,10+3*m,6+6*m,2+m));A('snR','d',limb(c+kx,ky,c+st,392,18+5*m,10+3*m,2+m,6+6*m));
+  [-1,1].forEach(sg=>{const x=c+sg*kx;ld+=`M${P(x-5,ky-3)}Q${P(x,ky+3)} ${P(x+5,ky-3)}M${P(c+sg*(hx+4),330+dip)}Q${P(c+sg*(kx+2),340+dip*.8)} ${P(c+sg*(kx-1),ky-6)}`;});
+  A('legDef','d',ld);A('shoeL','transform',`translate(${(c-st).toFixed(1)} 401)`);A('shoeR','transform',`translate(${(c+st).toFixed(1)} 401)`);A('shadow','rx',(st+44).toFixed(1));
+  // arms (IK)
+  let ad='';[-1,1].forEach(sg=>{const sx=c+sg*(S-9),hx2=c+sg*g,e=ik(sx,sy,hx2,by,l1,l2,sg,2-1.7*k),L=sg<0?'L':'R';
+    const bic=5+8*m,tri=2+3*m;A('ua'+L,'d',limb(sx,sy,e[0],e[1],20+12*m,13+5*m,sg<0?bic:tri,sg<0?tri:bic));
+    A('fa'+L,'d',limb(e[0],e[1],hx2,by,15+5*m,10+3*m,sg<0?2+2*m:3+4*m,sg<0?3+4*m:2+2*m));
+    A('dl'+L,'cx',(sx-sg*1).toFixed(1));A('dl'+L,'cy',(sy+3).toFixed(1));A('dl'+L,'rx',(11+7*m).toFixed(1));A('dl'+L,'ry',(13+4*m).toFixed(1));
+    A('fs'+L,'cx',hx2.toFixed(1));A('fs'+L,'cy',by.toFixed(1));A('fs'+L,'rx',(7.5+2*m).toFixed(1));A('fs'+L,'ry',(8.5+2*m).toFixed(1));
+    const ux=e[0]-sx,uy=e[1]-sy,ul=Math.hypot(ux,uy)||1,nx=-uy/ul*sg*-1,ny=ux/ul*sg*-1;
+    ad+=`M${P(sx+ux*.3+nx*4,sy+uy*.3+ny*4)}Q${P(sx+ux*.55+nx*(7+4*m),sy+uy*.55+ny*(7+4*m))} ${P(sx+ux*.85+nx*3,sy+uy*.85+ny*3)}`;});
+  A('armDef','d',ad);
+  // bar with whip
+  const age=clock-tw,D=(.6+side/28)*(calm?1:1+.55*Math.sin(17*age)*Math.exp(-3.5*age)),f=x=>{const u=Math.max(0,(Math.abs(x-c)-g)/(184-g));return by+D*u*u;};
+  let bp='';for(let x=66;x<=434;x+=23)bp+=(bp?'L':'M')+P(x,f(x));A('barP','d',bp);A('barH','d',bp.replace(/(\d+\.\d) (\d+\.\d)/g,(z,a,b)=>a+' '+(b-1.6).toFixed(1)));
+  const aL=-Math.atan((f(150)-f(168))/18)*57.3,aR=Math.atan((f(350)-f(332))/18)*57.3;
+  A('sideL','transform',`translate(0 ${(f(159)-151).toFixed(2)}) rotate(${aL.toFixed(2)} 159 151)`);A('sideR','transform',`translate(0 ${(f(341)-151).toFixed(2)}) rotate(${aR.toFixed(2)} 341 151)`);
+  if(running&&!calm)requestAnimationFrame(frame);}
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}running=v;}).observe(stage);
+requestAnimationFrame(frame);
 scene.addEventListener('keydown',e=>{const g=e.target.closest('.pl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();strip(g.dataset.i);}});
 
 const nav=document.getElementById('nav'),fill=document.querySelector('#meter .fill'),plate=document.querySelector('#meter svg');
