@@ -59,7 +59,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .lift{display:grid;gap:14px}.stage{position:relative;width:min(100%,76svh);margin:0 auto}
 .scene{--rep:2.2s}#arms,#bar,#body{animation-duration:var(--rep)!important}
-.gr{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.34,1.8,.64,1)}#legs{transform-origin:center bottom}
+.gr{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.34,1.8,.64,1)}#legs{transform-origin:center bottom}#hips{transform-origin:center top}#abs{transition:opacity .7s}
 .grit,.d2{display:none}.heavy .grit,.heavy .d2{display:inline}.heavy .smile{display:none}.d2{animation-delay:.9s}
 .pl{cursor:pointer;transform-box:fill-box;transform-origin:center}.pl:focus-visible{outline:none}.pl:focus-visible rect{stroke:#fff;stroke-width:3}
 .pl.in{animation:plIn .45s cubic-bezier(.34,1.6,.64,1)}@keyframes plIn{from{transform:translateX(var(--dx)) scale(.4);opacity:0}}
@@ -72,7 +72,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .hud{display:grid;gap:6px;width:min(100%,76svh);margin:0 auto}.hud b{font-family:Anton;font-weight:400;font-size:40px;color:var(--red);line-height:1}
 .mus{display:flex;align-items:center;gap:10px;font-weight:600}.mus i{flex:1;height:10px;border-radius:6px;background:#ffffff18;overflow:hidden}.mus em{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--hz),var(--red));transition:width .7s}
 .hud .note{margin:0}.fly{position:fixed;z-index:70;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 4px #0003}
-.toast{position:absolute;left:50%;top:70%;translate:-50% 0;background:#000c;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+.toast{position:absolute;left:50%;top:4%;translate:-50% 0;background:#000c;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.stage{width:min(100%,60svh)}}
 .hz{background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#141416 22px 44px);padding:6px 0}
 .mq{display:flex;overflow:hidden;background:var(--red);font-family:Anton;font-size:clamp(22px,3vw,34px);white-space:nowrap}
@@ -100,16 +100,28 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
     <rect x="30" y="400" width="440" height="40" fill="url(#fl)"/><rect x="30" y="398" width="440" height="6" fill="#ffcd1c"/>
     <ellipse cx="250" cy="402" rx="110" ry="12" fill="#0007"/>
     <g id="body">
-      <g id="legs" class="gr"><path d="M222 330l-14 70h22l20-52 20 52h22l-14-70z" fill="#1f2a44"/></g>
-      <g id="torso" class="gr"><rect x="214" y="250" width="72" height="88" rx="26" fill="#ff4122"/><ellipse cx="218" cy="262" rx="14" ry="13" fill="#e8371b"/><ellipse cx="282" cy="262" rx="14" ry="13" fill="#e8371b"/><path d="M236 316h28M238 326h24" stroke="#c2210c" stroke-width="3" stroke-linecap="round"/></g>
-      <text x="250" y="304" text-anchor="middle" font-family="Anton" font-size="22" fill="#fff">MF</text>
+      <g id="legs" class="gr"><path d="M216 366L247 366L238 393L214 393Z" fill="#c98b5e"/><path d="M253 366L284 366L286 393L262 393Z" fill="#c98b5e"/>
+        <path d="M226 372Q231 382 228 390M274 372Q269 382 272 390" stroke="#8a5530" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <g id="shL" class="gr"><path d="M207 389H239Q244 390 244 397V403H204Q202 395 207 389Z" fill="#f3f1ec"/><rect x="204" y="400" width="40" height="4" rx="2" fill="#ff4122"/><path d="M216 393h14" stroke="#c9ccd2" stroke-width="2"/></g>
+      <g id="shR" class="gr"><path d="M261 389H293Q298 395 296 403H256V397Q256 390 261 389Z" fill="#f3f1ec"/><rect x="256" y="400" width="40" height="4" rx="2" fill="#ff4122"/><path d="M270 393h14" stroke="#c9ccd2" stroke-width="2"/></g>
+      <g id="hips" class="gr"><path d="M222 334H278L287 371H257L250 356L243 371H213Z" fill="#ff4122"/><rect x="222" y="333" width="56" height="7" rx="2" fill="#141416"/><path d="M250 340V356" stroke="#c2210c" stroke-width="2"/></g>
+      <path d="M237 242H263L274 262H226Z" fill="#c98b5e"/>
+      <g id="torso" class="gr">
+        <path d="M205 262Q250 246 295 262L285 300Q279 322 276 337H224Q221 322 215 300Z" fill="#c98b5e"/>
+        <path d="M213 268Q232 260 249 267V291Q231 299 215 288Z" fill="#e3a877"/><path d="M287 268Q268 260 251 267V291Q269 299 285 288Z" fill="#e3a877"/>
+        <path d="M215 289Q232 300 249 292M285 289Q268 300 251 292M250 266V334M224 301Q232 316 229 333M276 301Q268 316 271 333" stroke="#8a5530" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g id="abs" fill="#e3a877" stroke="#8a5530" stroke-width="1.6"><rect x="236" y="297" width="12" height="10" rx="4"/><rect x="252" y="297" width="12" height="10" rx="4"/><rect x="236" y="310" width="12" height="10" rx="4"/><rect x="252" y="310" width="12" height="10" rx="4"/><rect x="237" y="323" width="11" height="10" rx="4"/><rect x="252" y="323" width="11" height="10" rx="4"/></g>
+        <ellipse cx="209" cy="267" rx="15" ry="14" fill="#d4986a" stroke="#8a5530" stroke-width="2"/><ellipse cx="291" cy="267" rx="15" ry="14" fill="#d4986a" stroke="#8a5530" stroke-width="2"/>
+        <path d="M203 262q5-6 11-3M297 262q-5-6-11-3" stroke="#f0c296" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
       <circle cx="250" cy="222" r="30" fill="#c98b5e"/><path d="M220 214c2-22 56-26 60 0-14-8-44-8-60 0z" fill="#1a1414"/>
       <ellipse class="blink" cx="240" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/><ellipse class="blink" cx="260" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/>
       <path class="smile" d="M240 236q10 9 20 0" stroke="#1a1414" stroke-width="3" fill="none" stroke-linecap="round"/>
       <path class="grit" d="M239 236h22v5h-22z" fill="#fff" stroke="#1a1414" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="231" cy="233" r="5" fill="#ff7b6b" opacity=".6"/><circle cx="269" cy="233" r="5" fill="#ff7b6b" opacity=".6"/>
       <path class="drop" d="M280 206q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/><path class="drop d2" d="M222 210q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/>
-      <g id="arms" fill="#c98b5e"><g id="aL" class="gr"><rect x="200" y="152" width="18" height="110" rx="9"/></g><g id="aR" class="gr"><rect x="282" y="152" width="18" height="110" rx="9"/></g></g>
+      <g id="arms" fill="#c98b5e" stroke="#8a5530" stroke-width="1.6">
+        <g id="aL" class="gr"><path d="M201 156Q199 180 203 205Q194 232 197 262H223Q227 232 216 205Q219 180 217 156Z"/><path d="M205 228Q212 214 220 226" fill="none"/><path d="M204 182q5 3 10 0" fill="none" stroke-width="1.2"/><circle cx="209" cy="153" r="9"/></g>
+        <g id="aR" class="gr"><path d="M299 156Q301 180 297 205Q306 232 303 262H277Q273 232 284 205Q281 180 283 156Z"/><path d="M295 228Q288 214 280 226" fill="none"/><path d="M296 182q-5 3-10 0" fill="none" stroke-width="1.2"/><circle cx="291" cy="153" r="9"/></g></g>
       <g id="bar"><rect x="66" y="146" width="368" height="10" rx="5" fill="#cfd2d8"/>
         <rect id="cL" x="155" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><rect id="cR" x="337" y="138" width="8" height="26" rx="2" fill="#8a8d95"/>
         <g id="pL"></g><g id="pR"></g></g>
@@ -303,7 +315,7 @@ function draw(fresh){let l=155,r=345,a='',b='';
 function grow(){const side=stack.reduce((a,k)=>a+ +k,0),tot=BAR+side*2,m=Math.min(1,side*2/MAXLOAD);
   document.getElementById('kg').textContent=tot;document.getElementById('mus').style.width=(10+m*90)+'%';
   const set=(id,t)=>document.getElementById(id).style.transform=t;
-  set('torso',`scale(${1+.62*m},${1+.07*m})`);set('legs',`scaleX(${1+.4*m})`);
+  set('torso',`scale(${1+.62*m},${1+.07*m})`);set('legs',`scaleX(${1+.4*m})`);set('hips',`scaleX(${1+.5*m})`);set('shL',`translateX(${-10*m}px)`);set('shR',`translateX(${10*m}px)`);document.getElementById('abs').style.opacity=(.3+.7*m).toFixed(2);
   set('aL',`translateX(${-22*m}px) scaleX(${1+1.1*m})`);set('aR',`translateX(${22*m}px) scaleX(${1+1.1*m})`);
   scene.style.setProperty('--rep',(2.2+1.4*m).toFixed(2)+'s');scene.classList.toggle('heavy',m>.55);}
 function add(k){if(used()+PL[k].w+1>CAP){say('Bar is full! Strip some plates');return;}stack.push(k);draw(stack.length-1);}
