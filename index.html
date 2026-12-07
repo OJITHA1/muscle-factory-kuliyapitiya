@@ -57,7 +57,23 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .drop{animation:drip 2.2s ease-in infinite}@keyframes drip{0%,40%{opacity:0;transform:translateY(0)}60%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
 .spark{animation:spk 1.6s ease-out infinite}@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 .blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.scene{max-height:60svh}}
+.lift{display:grid;gap:14px}.stage{position:relative;width:min(100%,76svh);margin:0 auto}
+.scene{--rep:2.2s}#arms,#bar,#body{animation-duration:var(--rep)!important}
+.gr{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.34,1.8,.64,1)}#legs{transform-origin:center bottom}
+.grit,.d2{display:none}.heavy .grit,.heavy .d2{display:inline}.heavy .smile{display:none}.d2{animation-delay:.9s}
+.pl{cursor:pointer;transform-box:fill-box;transform-origin:center}.pl:focus-visible{outline:none}.pl:focus-visible rect{stroke:#fff;stroke-width:3}
+.pl.in{animation:plIn .45s cubic-bezier(.34,1.6,.64,1)}@keyframes plIn{from{transform:translateX(var(--dx)) scale(.4);opacity:0}}
+.pl.off{animation:plOff .5s ease-in forwards;pointer-events:none}@keyframes plOff{to{transform:translate(var(--dx),240px) rotate(var(--r));opacity:0}}
+.rack{position:absolute;inset:0;pointer-events:none}
+.rk{position:absolute;pointer-events:auto;width:clamp(56px,9vw,74px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font:400 clamp(14px,1.8vw,18px)/1 Anton,sans-serif;color:#141416;box-shadow:inset 0 0 0 5px #0003,0 10px 24px #0008;animation:fl 3s ease-in-out infinite;transition:transform .15s}
+.rk::after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#141416;opacity:.55;bottom:14%}
+.rk:hover{transform:scale(1.1)}.rk:active{transform:scale(.92)}
+@keyframes fl{50%{translate:0 -10px}}
+.hud{display:grid;gap:6px;width:min(100%,76svh);margin:0 auto}.hud b{font-family:Anton;font-weight:400;font-size:40px;color:var(--red);line-height:1}
+.mus{display:flex;align-items:center;gap:10px;font-weight:600}.mus i{flex:1;height:10px;border-radius:6px;background:#ffffff18;overflow:hidden}.mus em{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--hz),var(--red));transition:width .7s}
+.hud .note{margin:0}.fly{position:fixed;z-index:70;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 4px #0003}
+.toast{position:absolute;left:50%;top:70%;translate:-50% 0;background:#000c;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.stage{width:min(100%,60svh)}}
 .hz{background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#141416 22px 44px);padding:6px 0}
 .mq{display:flex;overflow:hidden;background:var(--red);font-family:Anton;font-size:clamp(22px,3vw,34px);white-space:nowrap}
 .mq div{display:flex;gap:40px;padding:10px 20px;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
@@ -69,7 +85,9 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
     <p class="rv">Walk in raw. Walk out built. A hard-working, friendly gym where Kuliyapitiya comes to lift heavy, get lean and train like it means something.</p>
     <div class="cta rv"><a class="btn p" href="tel:+94712029308">Call 071 202 9308</a><a class="btn" href="https://wa.me/94712029308">WhatsApp us</a></div>
   </div>
-  <svg class="scene" viewBox="0 0 500 500" role="img" aria-label="Cartoon lifter pressing a barbell inside a glowing factory">
+  <div class="lift">
+  <div class="stage">
+  <svg class="scene" id="scene" viewBox="0 0 500 500" role="img" aria-label="Cartoon lifter pressing a barbell inside a glowing factory">
     <defs><radialGradient id="glow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4122" stop-opacity="0"/></radialGradient>
     <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34353c"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
     <g id="g"><circle r="40" fill="none" stroke="#3a3b42" stroke-width="16" stroke-dasharray="10 9"/><circle r="30" fill="#2a2b31"/><circle r="9" fill="#141416"/></g></defs>
@@ -82,20 +100,26 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
     <rect x="30" y="400" width="440" height="40" fill="url(#fl)"/><rect x="30" y="398" width="440" height="6" fill="#ffcd1c"/>
     <ellipse cx="250" cy="402" rx="110" ry="12" fill="#0007"/>
     <g id="body">
-      <path d="M222 330l-14 70h22l20-52 20 52h22l-14-70z" fill="#1f2a44"/>
-      <rect x="214" y="250" width="72" height="88" rx="26" fill="#ff4122"/><text x="250" y="306" text-anchor="middle" font-family="Anton" font-size="24" fill="#fff">MF</text>
+      <g id="legs" class="gr"><path d="M222 330l-14 70h22l20-52 20 52h22l-14-70z" fill="#1f2a44"/></g>
+      <g id="torso" class="gr"><rect x="214" y="250" width="72" height="88" rx="26" fill="#ff4122"/><ellipse cx="218" cy="262" rx="14" ry="13" fill="#e8371b"/><ellipse cx="282" cy="262" rx="14" ry="13" fill="#e8371b"/><path d="M236 316h28M238 326h24" stroke="#c2210c" stroke-width="3" stroke-linecap="round"/></g>
+      <text x="250" y="304" text-anchor="middle" font-family="Anton" font-size="22" fill="#fff">MF</text>
       <circle cx="250" cy="222" r="30" fill="#c98b5e"/><path d="M220 214c2-22 56-26 60 0-14-8-44-8-60 0z" fill="#1a1414"/>
       <ellipse class="blink" cx="240" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/><ellipse class="blink" cx="260" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/>
-      <path d="M240 236q10 9 20 0" stroke="#1a1414" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="smile" d="M240 236q10 9 20 0" stroke="#1a1414" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="grit" d="M239 236h22v5h-22z" fill="#fff" stroke="#1a1414" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="231" cy="233" r="5" fill="#ff7b6b" opacity=".6"/><circle cx="269" cy="233" r="5" fill="#ff7b6b" opacity=".6"/>
-      <path class="drop" d="M280 206q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/>
-      <g id="arms" fill="#c98b5e"><rect x="200" y="152" width="18" height="110" rx="9"/><rect x="282" y="152" width="18" height="110" rx="9"/></g>
-      <g id="bar"><rect x="120" y="146" width="260" height="10" rx="5" fill="#cfd2d8"/>
-        <rect x="128" y="116" width="22" height="70" rx="5" fill="#2b2c33" stroke="#ff4122" stroke-width="3"/><rect x="152" y="126" width="14" height="50" rx="4" fill="#3b3c44"/>
-        <rect x="350" y="116" width="22" height="70" rx="5" fill="#2b2c33" stroke="#ff4122" stroke-width="3"/><rect x="334" y="126" width="14" height="50" rx="4" fill="#3b3c44"/></g>
+      <path class="drop" d="M280 206q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/><path class="drop d2" d="M222 210q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/>
+      <g id="arms" fill="#c98b5e"><g id="aL" class="gr"><rect x="200" y="152" width="18" height="110" rx="9"/></g><g id="aR" class="gr"><rect x="282" y="152" width="18" height="110" rx="9"/></g></g>
+      <g id="bar"><rect x="66" y="146" width="368" height="10" rx="5" fill="#cfd2d8"/>
+        <rect id="cL" x="155" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><rect id="cR" x="337" y="138" width="8" height="26" rx="2" fill="#8a8d95"/>
+        <g id="pL"></g><g id="pR"></g></g>
     </g>
     <g fill="#ffcd1c"><circle class="spark" cx="140" cy="398" r="3" style="--x:-30px;--y:-40px"/><circle class="spark" cx="360" cy="398" r="3" style="--x:30px;--y:-46px;animation-delay:.5s"/><circle class="spark" cx="300" cy="398" r="2.5" style="--x:18px;--y:-30px;animation-delay:1s"/><circle class="spark" cx="190" cy="398" r="2.5" style="--x:-16px;--y:-34px;animation-delay:1.2s"/></g>
   </svg>
+  <div class="rack" id="rack"></div>
+  </div>
+  <div class="hud" aria-live="polite"><div><b id="kg">30</b> kg on the bar</div><div class="mus"><span>Muscle</span><i><em id="mus"></em></i></div><p class="note">Tap a plate to load both sides. Tap a plate on the bar to take it off.</p></div>
+  </div>
 </header>
 <div class="hz"><div class="mq" aria-hidden="true"><div>LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦ LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦</div></div></div>
 
@@ -261,6 +285,42 @@ function bmi(){const v=w.value/((h.value/100)**2);document.getElementById('hv').
   document.getElementById('bmit').textContent=t;document.getElementById('pin').style.left=Math.max(0,Math.min(100,(v-12)/(40-12)*100))+'%';}
 h.oninput=w.oninput=bmi;bmi();
 
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- Load-the-bar lifter ----
+const PL={20:{w:16,h:86,c:'#ff4122'},10:{w:13,h:70,c:'#ffcd1c'},5:{w:10,h:54,c:'#45c46b'},2.5:{w:8,h:40,c:'#7fd1ff'}};
+const CAP=86,BAR=20,MAXLOAD=160;
+let stack=[5];
+const scene=document.getElementById('scene'),pL=document.getElementById('pL'),pR=document.getElementById('pR'),stage=document.querySelector('.stage');
+const toast=document.createElement('div');toast.className='toast';stage.appendChild(toast);
+let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400);}
+const pos=[['20','top:3%;left:0;animation-delay:0s'],['10','top:3%;right:0;animation-delay:-.8s'],['5','bottom:24%;left:0;animation-delay:-1.6s'],['2.5','bottom:24%;right:0;animation-delay:-2.3s']];
+document.getElementById('rack').innerHTML=pos.map(([k,st])=>`<button class="rk" data-kg="${k}" style="${st};background:${PL[k].c}" aria-label="Load ${k} kilogram plates">${k}</button>`).join('');
+const used=()=>stack.reduce((a,k)=>a+PL[k].w+1,0);
+function plateSvg(k,i,x,side,cls){const p=PL[k];return `<g class="pl ${cls}" data-i="${i}" tabindex="0" role="button" aria-label="Remove ${k} kilogram plates" style="--dx:${side*40}px;--r:${side*70}deg"><rect x="${x}" y="${151-p.h/2}" width="${p.w}" height="${p.h}" rx="3" fill="${p.c}" stroke="#141416" stroke-width="1.5"/><rect x="${x+p.w/2-1}" y="${151-p.h/2+6}" width="2" height="${p.h-12}" fill="#0003"/></g>`;}
+function draw(fresh){let l=155,r=345,a='',b='';
+  stack.forEach((k,i)=>{const w=PL[k].w;l-=w+1;a+=plateSvg(k,i,l,-1,i===fresh?'in':'');b+=plateSvg(k,i,r,1,i===fresh?'in':'');r+=w+1;});
+  pL.innerHTML=a;pR.innerHTML=b;grow();}
+function grow(){const side=stack.reduce((a,k)=>a+ +k,0),tot=BAR+side*2,m=Math.min(1,side*2/MAXLOAD);
+  document.getElementById('kg').textContent=tot;document.getElementById('mus').style.width=(10+m*90)+'%';
+  const set=(id,t)=>document.getElementById(id).style.transform=t;
+  set('torso',`scale(${1+.62*m},${1+.07*m})`);set('legs',`scaleX(${1+.4*m})`);
+  set('aL',`translateX(${-22*m}px) scaleX(${1+1.1*m})`);set('aR',`translateX(${22*m}px) scaleX(${1+1.1*m})`);
+  scene.style.setProperty('--rep',(2.2+1.4*m).toFixed(2)+'s');scene.classList.toggle('heavy',m>.55);}
+function add(k){if(used()+PL[k].w+1>CAP){say('Bar is full! Strip some plates');return;}stack.push(k);draw(stack.length-1);}
+function flyThen(btn,k){if(calm){add(k);return;}
+  const b=btn.getBoundingClientRect(),sz=b.width*.7;let done=0;
+  ['cL','cR'].forEach(id=>{const t=document.getElementById(id).getBoundingClientRect(),f=document.createElement('div');
+    f.className='fly';f.style.cssText=`width:${sz}px;height:${sz}px;left:${b.left+b.width/2-sz/2}px;top:${b.top+b.height/2-sz/2}px;background:${PL[k].c}`;document.body.appendChild(f);
+    const dx=t.left+t.width/2-(b.left+b.width/2),dy=t.top+t.height/2-(b.top+b.height/2);
+    f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,${dy/2-70}px) scale(.8) rotate(180deg)`},{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(360deg)`}],{duration:520,easing:'ease-in'}).onfinish=()=>{f.remove();if(++done===2)add(k)};});}
+document.getElementById('rack').addEventListener('click',e=>{const b=e.target.closest('.rk');if(!b)return;
+  if(used()+PL[b.dataset.kg].w+1>CAP){say('Bar is full! Strip some plates');return;}flyThen(b,b.dataset.kg);});
+function strip(i){i=+i;scene.querySelectorAll(`.pl[data-i="${i}"]`).forEach(g=>g.classList.add('off'));
+  setTimeout(()=>{stack.splice(i,1);draw(-1);if(!stack.length)say('Just the bar. Load him up!');},calm?0:380);}
+scene.addEventListener('click',e=>{const g=e.target.closest('.pl');if(g&&!g.classList.contains('off'))strip(g.dataset.i);});
+draw(-1);
+scene.addEventListener('keydown',e=>{const g=e.target.closest('.pl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();strip(g.dataset.i);}});
+
 const nav=document.getElementById('nav'),fill=document.querySelector('#meter .fill'),plate=document.querySelector('#meter svg');
 function prog(){const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);fill.style.width=p*100+'%';
   plate.style.transform=`translateX(${p*innerWidth-14}px) rotate(${p*1440}deg)`;nav.classList.toggle('solid',d.scrollTop>40);}
@@ -274,14 +334,13 @@ function count(el){const to=+el.dataset.to,dec=+(el.dataset.dec||0);let s=null;
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){count(x.target);io.unobserve(x.target)}}),{threshold:.6});
 document.querySelectorAll('.cnt').forEach(c=>io.observe(c));
 
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.gsap&&window.ScrollTrigger&&!calm){
   gsap.registerPlugin(ScrollTrigger);
   if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70})}}));}
   gsap.from('.hero .rv',{y:60,opacity:0,duration:1,stagger:.12,ease:'power4.out'});
-  gsap.from('.scene',{scale:.85,opacity:0,duration:1.2,ease:'back.out(1.6)'});
-  gsap.to('.scene',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.lift',{scale:.85,opacity:0,duration:1.2,ease:'back.out(1.6)'});
+  gsap.to('.lift',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.utils.toArray('.band .rv, footer').forEach(el=>{if(el.closest('.hero'))return;
     gsap.from(el,{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
   gsap.from('.quote h2',{scale:.8,scrollTrigger:{trigger:'.quote',start:'top 85%',end:'center center',scrub:true}});
