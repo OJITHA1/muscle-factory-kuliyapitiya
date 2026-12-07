@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muscle Factory Kuliyapitiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, sweaty, proud small-town iron gym — friendly, never corporate.
+   IDEA: the page is a working factory line — molten steel in, finished athletes out.
+   PICTURE: a cartoon lifter pressing a barbell inside a furnace-lit factory, gears turning.
+   COLOUR+TYPE: graphite floor, chalk white, furnace red, hazard yellow stripes; Anton + Barlow.
+   LAYOUT: full-bleed bands, a pinned horizontal "production line", plate-loading scroll meter. */
+:root{color-scheme:dark;--bg:#141416;--bg2:#1d1d21;--steel:#2a2b31;--ink:#f3f1ec;--mute:#b4b2ad;--red:#ff4122;--red2:#c2210c;--hz:#ffcd1c}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,52px)}a{color:inherit}.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--red);transition:transform .2s,background .2s}
+.btn.p{background:var(--red);color:#fff}.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hz);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#meter{position:fixed;top:0;left:0;right:0;height:10px;z-index:60;background:#0008}
+#meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--red2),var(--red))}
+#meter svg{position:absolute;top:-9px;left:0;width:28px;height:28px;transform:translateX(-14px)}
+nav{position:fixed;top:10px;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);transition:background .3s}
+nav.solid{background:#141416e6;backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Anton;font-size:22px;text-decoration:none;margin-right:auto}
+.logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--red);font-style:normal;font-size:18px}
+nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opacity:.85}nav .lk a:hover{opacity:1;color:var(--hz)}
+@media(max-width:820px){nav .lk{display:none}}
+</style>
+<div id="meter" aria-hidden="true"><div class="fill"></div><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#26272c" stroke="#555" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#141416"/><path d="M14 3v5M14 20v5M3 14h5M20 14h5" stroke="#555" stroke-width="2"/></svg></div>
+<nav id="nav"><a class="logo" href="#top"><i>MF</i>Muscle Factory</a>
+<div class="lk"><a href="#line">Training</a><a href="#gallery">Gallery</a><a href="#tools">BMI</a><a href="#join">Join</a><a href="#visit">Visit</a></div>
+<a class="btn p" href="tel:+94712029308">Call now</a></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vw;padding:120px max(5vw,16px) 70px;background:radial-gradient(ellipse at 75% 60%,#ff41222e,transparent 60%),linear-gradient(180deg,#0f0f11,var(--bg))}
+.hero .kick{font-weight:700;color:var(--hz);font-size:18px}
+.hero h1{font-size:clamp(64px,11vw,168px);line-height:.88;margin:10px 0 18px}.hero h1 span{display:block;color:var(--red)}
+.hero p{max-width:30em;color:var(--mute);font-size:19px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.scene{width:100%;aspect-ratio:1/1;max-height:76svh}
+.gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}.gear.r{animation-direction:reverse;animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+#arms{transform-box:view-box;transform-origin:250px 262px;animation:arm 2.2s ease-in-out infinite}
+#bar{animation:bar 2.2s ease-in-out infinite}#body{animation:bob 2.2s ease-in-out infinite}
+@keyframes arm{0%,100%{transform:scaleY(.45)}45%,60%{transform:scaleY(1)}}
+@keyframes bar{0%,100%{transform:translateY(46px)}45%,60%{transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(0)}}
+.drop{animation:drip 2.2s ease-in infinite}@keyframes drip{0%,40%{opacity:0;transform:translateY(0)}60%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
+.spark{animation:spk 1.6s ease-out infinite}@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.scene{max-height:60svh}}
+.hz{background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#141416 22px 44px);padding:6px 0}
+.mq{display:flex;overflow:hidden;background:var(--red);font-family:Anton;font-size:clamp(22px,3vw,34px);white-space:nowrap}
+.mq div{display:flex;gap:40px;padding:10px 20px;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<header class="hero" id="top">
+  <div>
+    <div class="kick rv">Kuliyapitiya's iron gym</div>
+    <h1 class="rv">Muscle<span>Factory</span></h1>
+    <p class="rv">Walk in raw. Walk out built. A hard-working, friendly gym where Kuliyapitiya comes to lift heavy, get lean and train like it means something.</p>
+    <div class="cta rv"><a class="btn p" href="tel:+94712029308">Call 071 202 9308</a><a class="btn" href="https://wa.me/94712029308">WhatsApp us</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 500 500" role="img" aria-label="Cartoon lifter pressing a barbell inside a glowing factory">
+    <defs><radialGradient id="glow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4122" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34353c"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
+    <g id="g"><circle r="40" fill="none" stroke="#3a3b42" stroke-width="16" stroke-dasharray="10 9"/><circle r="30" fill="#2a2b31"/><circle r="9" fill="#141416"/></g></defs>
+    <rect x="30" y="60" width="440" height="380" rx="24" fill="#1b1b1f"/>
+    <path d="M30 150l80-50v50l80-50v50l80-50v50l80-50v50l120-60v-30H30z" fill="#232328"/>
+    <rect x="90" y="40" width="34" height="80" fill="#26272c"/><rect x="380" y="20" width="34" height="100" fill="#26272c"/>
+    <circle class="smoke" cx="107" cy="28" r="14" fill="#ffffff14"/><circle class="smoke" cx="397" cy="8" r="18" fill="#ffffff10"/>
+    <use href="#g" class="gear" x="0" y="0" transform="translate(90 210)"/><use href="#g" class="gear r" transform="translate(415 230) scale(.7)"/>
+    <ellipse cx="250" cy="330" rx="200" ry="150" fill="url(#glow)"/>
+    <rect x="30" y="400" width="440" height="40" fill="url(#fl)"/><rect x="30" y="398" width="440" height="6" fill="#ffcd1c"/>
+    <ellipse cx="250" cy="402" rx="110" ry="12" fill="#0007"/>
+    <g id="body">
+      <path d="M222 330l-14 70h22l20-52 20 52h22l-14-70z" fill="#1f2a44"/>
+      <rect x="214" y="250" width="72" height="88" rx="26" fill="#ff4122"/><text x="250" y="306" text-anchor="middle" font-family="Anton" font-size="24" fill="#fff">MF</text>
+      <circle cx="250" cy="222" r="30" fill="#c98b5e"/><path d="M220 214c2-22 56-26 60 0-14-8-44-8-60 0z" fill="#1a1414"/>
+      <ellipse class="blink" cx="240" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/><ellipse class="blink" cx="260" cy="224" rx="3.5" ry="4.5" fill="#1a1414"/>
+      <path d="M240 236q10 9 20 0" stroke="#1a1414" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="231" cy="233" r="5" fill="#ff7b6b" opacity=".6"/><circle cx="269" cy="233" r="5" fill="#ff7b6b" opacity=".6"/>
+      <path class="drop" d="M280 206q5 8 0 12q-5-4 0-12z" fill="#8fd3ff"/>
+      <g id="arms" fill="#c98b5e"><rect x="200" y="152" width="18" height="110" rx="9"/><rect x="282" y="152" width="18" height="110" rx="9"/></g>
+      <g id="bar"><rect x="120" y="146" width="260" height="10" rx="5" fill="#cfd2d8"/>
+        <rect x="128" y="116" width="22" height="70" rx="5" fill="#2b2c33" stroke="#ff4122" stroke-width="3"/><rect x="152" y="126" width="14" height="50" rx="4" fill="#3b3c44"/>
+        <rect x="350" y="116" width="22" height="70" rx="5" fill="#2b2c33" stroke="#ff4122" stroke-width="3"/><rect x="334" y="126" width="14" height="50" rx="4" fill="#3b3c44"/></g>
+    </g>
+    <g fill="#ffcd1c"><circle class="spark" cx="140" cy="398" r="3" style="--x:-30px;--y:-40px"/><circle class="spark" cx="360" cy="398" r="3" style="--x:30px;--y:-46px;animation-delay:.5s"/><circle class="spark" cx="300" cy="398" r="2.5" style="--x:18px;--y:-30px;animation-delay:1s"/><circle class="spark" cx="190" cy="398" r="2.5" style="--x:-16px;--y:-34px;animation-delay:1.2s"/></g>
+  </svg>
+</header>
+<div class="hz"><div class="mq" aria-hidden="true"><div>LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦ LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦</div></div></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--steel);max-width:1240px;margin:0 auto;border-radius:20px;overflow:hidden}
+.stats div{background:var(--bg2);padding:30px 24px;text-align:center}.stats b{display:block;font-family:Anton;font-weight:400;font-size:clamp(40px,6vw,64px);color:var(--red);line-height:1}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="band" aria-label="Muscle Factory in numbers">
+  <div class="stats">
+    <div class="rv"><b><span class="cnt" data-to="5378">0</span>+</b>people follow us on Facebook</div>
+    <div class="rv"><b><span class="cnt" data-to="4.6" data-dec="1">0</span>★</b>average rating from members</div>
+    <div class="rv"><b><span class="cnt" data-to="332">0</span>+</b>Facebook check-ins at the gym</div>
+  </div>
+  <p class="note wrap" style="text-align:center;margin-top:14px">Figures from public listings, December 2026.</p>
+</section>
+
+<style>
+#line{padding-inline:0;overflow:hidden}#line .head{padding:0 max(5vw,16px);max-width:1240px;margin:0 auto 34px}
+.track{display:flex;gap:22px;padding:0 max(5vw,16px) 10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.st{flex:0 0 min(78vw,380px);scroll-snap-align:start;background:var(--bg2);border-radius:24px;padding:26px;position:relative;border:1px solid #ffffff12}
+.st .n{position:absolute;right:22px;top:16px;font-family:Anton;font-size:72px;color:#ffffff0d}
+.st svg{width:96px;height:96px;margin-bottom:14px}.st h3{font-size:30px;margin-bottom:8px}.st p{color:var(--mute);margin:0}
+.pinned .track{overflow:visible;scroll-snap-type:none;width:max-content}
+.navs{display:flex;gap:10px;margin-top:16px}.navs button{width:48px;height:48px;border-radius:50%;border:2px solid #fff3;background:none;color:#fff;font-size:20px;cursor:pointer}
+.pinned .navs{display:none}
+</style>
+<section class="band" id="line">
+  <div class="head"><div class="kick rv" style="color:var(--hz);font-weight:700">The production line</div><h2 class="rv">Five stations. One finished you.</h2></div>
+  <div class="track" id="track"></div>
+  <div class="navs" style="padding:0 max(5vw,16px)"><button id="pv" aria-label="Previous station">←</button><button id="nx" aria-label="Next station">→</button></div>
+</section>
+
+<style>
+.quote{background:var(--red);text-align:center}.quote h2{font-size:clamp(44px,8vw,110px);line-height:.95}.quote p{font-weight:600;margin:16px 0 0}
+</style>
+<section class="band quote"><h2 class="rv">Great for your body.<br>Great for your mind.</h2><p class="rv">The Muscle Factory way</p></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:30px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative;background:var(--bg2);display:grid;place-items:center}
+.gal figure:nth-child(1){grid-row:span 2}.gal figure:nth-child(5){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal figure:hover img{transform:scale(1.06)}
+.gal svg{width:44%;max-width:150px}.gal figcaption{position:absolute;left:14px;bottom:12px;font-weight:700;background:#000a;padding:4px 12px;border-radius:999px;font-size:14px}
+.up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.up label{cursor:pointer}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure:nth-child(5){grid-column:span 2}}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <h2 class="rv">Inside the factory</h2>
+  <div class="gal" id="gal"></div>
+  <div class="up"><label class="btn" for="pics">Add gym photos</label><input id="pics" type="file" accept="image/*" multiple hidden>
+  <span class="note">Drop in real photos of the floor to preview them here. For the live site, list image paths in the PHOTOS array in the script.</span></div>
+</div></section>
+
+<style>
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;background:var(--bg2);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.tool form{display:grid;gap:14px}.tool label{font-weight:600;display:grid;gap:6px}
+.tool input[type=range]{accent-color:var(--red);height:44px}.res b{font-family:Anton;font-weight:400;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--red)}
+.gauge{height:14px;border-radius:9px;background:linear-gradient(90deg,#3fa9f5 0 22%,#45c46b 22% 52%,var(--hz) 52% 72%,var(--red) 72%);position:relative;margin:18px 0 6px}
+.gauge i{position:absolute;top:-6px;width:6px;height:26px;border-radius:3px;background:#fff;transition:left .4s;transform:translateX(-3px)}
+@media(max-width:700px){.tool{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tools"><div class="wrap tool">
+  <div class="res" aria-live="polite"><div class="kick" style="color:var(--hz);font-weight:700">Quality check</div><b id="bmi">22.9</b><div class="gauge"><i id="pin"></i></div><p id="bmit" style="font-size:20px;font-weight:600;margin:8px 0 4px"></p><p class="note">BMI is a rough guide only. Ask a coach about a plan that fits your body.</p></div>
+  <form id="bf" onsubmit="return false"><h2>Check your starting point</h2>
+    <label>Height: <span id="hv">170</span> cm<input id="h" type="range" min="130" max="210" value="170"></label>
+    <label>Weight: <span id="wv">66</span> kg<input id="w" type="range" min="35" max="160" value="66"></label>
+  </form>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.plan{background:var(--bg2);border-radius:22px;padding:26px;border:1px solid #ffffff14;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px);border-color:var(--red)}.plan.hot{background:linear-gradient(160deg,#ff4122,#a5180a);border:0}
+.plan h3{font-size:28px}.plan ul{margin:0;padding-left:18px;color:var(--mute)}.plan.hot ul{color:#fff}.plan .btn{margin-top:auto;justify-content:center}.plan.hot .btn{background:#fff;color:#a5180a;border-color:#fff}
+.kb{width:90px;animation:hop 1.4s ease-in-out infinite}@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(-4deg)}}
+@media(max-width:980px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:560px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="join" style="background:linear-gradient(180deg,var(--bg),#101012)"><div class="wrap">
+  <div style="display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap">
+    <svg class="kb" viewBox="0 0 100 110" aria-hidden="true"><path d="M30 34a20 20 0 0 1 40 0" stroke="#3b3c44" stroke-width="12" fill="none"/><circle cx="50" cy="68" r="38" fill="#2b2c33" stroke="#ff4122" stroke-width="4"/><ellipse class="blink" cx="38" cy="64" rx="5" ry="7" fill="#fff"/><ellipse class="blink" cx="62" cy="64" rx="5" ry="7" fill="#fff"/><circle cx="39" cy="66" r="2.5" fill="#141416"/><circle cx="63" cy="66" r="2.5" fill="#141416"/><path d="M42 82q8 7 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="50" y="102" text-anchor="middle" font-family="Anton" font-size="12" fill="#ff4122">16KG</text></svg>
+    <div><h2 class="rv">Clock in. Pick your shift.</h2><p class="note" style="margin:6px 0 0">Sample plans — edit to match the gym's real packages. Call or WhatsApp for today's prices.</p></div>
+  </div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<style>
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.card{background:var(--bg2);border-radius:24px;padding:clamp(22px,3vw,36px)}.card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin:18px 0 0}.card dt{color:var(--mute)}.card dd{margin:0;font-weight:600}
+.mapart{border-radius:24px;overflow:hidden;background:#1a1b20;min-height:300px;position:relative}
+.mapart svg{position:absolute;inset:0;width:100%;height:100%}.mapart .btn{position:absolute;left:20px;bottom:20px}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.4);opacity:0}}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+</style>
+<section class="band" id="visit"><div class="wrap">
+  <h2 class="rv" style="margin-bottom:28px">Find the factory</h2>
+  <div class="visit">
+    <div class="card rv"><h3 style="font-size:30px">Muscle Factory Gym</h3>
+      <dl><dt>Where</dt><dd>Kuliyapitiya, Kurunegala District</dd><dt>Phone</dt><dd><a href="tel:+94712029308">071 202 9308</a></dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/94712029308">Message us</a></dd><dt>Facebook</dt><dd><a href="https://www.facebook.com/Muscle.Factoy/">@Muscle.Factoy</a></dd>
+      <dt>Hours</dt><dd>Call to confirm today's opening times</dd></dl>
+      <div class="cta"><a class="btn p" href="tel:+94712029308">Call before you visit</a></div></div>
+    <div class="mapart rv"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#2a2b31" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 200Q120 170 200 150T420 90"/><path d="M200 150L160 -10"/><path d="M200 150L260 310"/><path d="M-10 60L200 150"/></g>
+      <g stroke="#34353c" stroke-width="5" fill="none"><path d="M40 -10L90 310"/><path d="M330 -10L300 310"/></g>
+      <circle class="ping" cx="200" cy="150" r="14" fill="#ff4122"/><path d="M200 168c-16-18-22-28-22-38a22 22 0 0 1 44 0c0 10-6 20-22 38z" fill="#ff4122"/><circle cx="200" cy="130" r="8" fill="#fff"/>
+      <text x="200" y="200" text-anchor="middle" font-family="Anton" font-size="20" fill="#f3f1ec">KULIYAPITIYA</text></svg>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Muscle+Factory+Gym+Kuliyapitiya">Open in Google Maps</a></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:6px solid var(--red);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--mute)}
+footer .logo{color:var(--ink)}
+</style>
+<footer><a class="logo" href="#top"><i>MF</i>Muscle Factory Kuliyapitiya</a><span>© 2026 Muscle Factory · Built strong in Kuliyapitiya</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+// For the live site, put real photo paths here, e.g. ['img/floor.jpg','img/dumbbells.jpg']
+const PHOTOS = [];
+
+const ic = {
+  db:'<svg viewBox="0 0 100 100"><rect x="8" y="30" width="14" height="40" rx="4" fill="#ff4122"/><rect x="22" y="38" width="10" height="24" rx="3" fill="#cfd2d8"/><rect x="32" y="46" width="36" height="8" rx="4" fill="#cfd2d8"/><rect x="68" y="38" width="10" height="24" rx="3" fill="#cfd2d8"/><rect x="78" y="30" width="14" height="40" rx="4" fill="#ff4122"/></svg>',
+  bar:'<svg viewBox="0 0 100 100"><rect x="4" y="47" width="92" height="6" rx="3" fill="#cfd2d8"/><rect x="14" y="24" width="12" height="52" rx="3" fill="#ff4122"/><rect x="74" y="24" width="12" height="52" rx="3" fill="#ff4122"/><rect x="27" y="32" width="7" height="36" rx="2" fill="#ffcd1c"/><rect x="66" y="32" width="7" height="36" rx="2" fill="#ffcd1c"/></svg>',
+  fire:'<svg viewBox="0 0 100 100"><path d="M50 8c6 20 26 28 26 52a26 26 0 0 1-52 0c0-14 8-20 12-30 4 10 8 12 12 12C50 32 44 22 50 8z" fill="#ff4122"/><path d="M50 52c4 8 12 12 12 22a12 12 0 0 1-24 0c0-8 8-12 12-22z" fill="#ffcd1c"/></svg>',
+  pose:'<svg viewBox="0 0 100 100"><circle cx="50" cy="22" r="11" fill="#ffcd1c"/><path d="M30 44q20-10 40 0l-6 30H36z" fill="#ff4122"/><path d="M30 44q-14-2-16-18q8 0 12 8M70 44q14-2 16-18q-8 0-12 8" stroke="#ff4122" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M38 74l-4 20M62 74l4 20" stroke="#cfd2d8" stroke-width="8" stroke-linecap="round"/></svg>',
+  seed:'<svg viewBox="0 0 100 100"><path d="M50 90V50" stroke="#45c46b" stroke-width="7" stroke-linecap="round"/><path d="M50 56C30 56 22 40 22 28c18 0 28 10 28 28zM50 50c0-18 12-30 30-30 0 14-10 30-30 30z" fill="#45c46b"/><rect x="26" y="84" width="48" height="10" rx="5" fill="#ff4122"/></svg>',
+  run:'<svg viewBox="0 0 100 100"><rect x="10" y="66" width="80" height="12" rx="6" fill="#cfd2d8"/><path d="M78 66l6-40" stroke="#ff4122" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="20" r="8" fill="#ffcd1c"/><path d="M46 30l-6 18 12 8-4 10M40 48l-12 8M46 34l12 6" stroke="#ffcd1c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const stations = [
+  ['bar','Strength','Squat, bench and deadlift with proper form. Add plates week by week and feel the numbers climb.'],
+  ['db','Muscle building','Classic split training for size and shape — chest, back, arms, legs and shoulders, each worked hard.'],
+  ['fire','Fat loss','Circuits and conditioning that burn hard, plus simple food habits you can keep after the gym.'],
+  ['pose','Bodybuilding & posing','Stage-ready practice: posing routines, peaking and confidence for competitions and photo shoots.'],
+  ['seed','First-timers','New to the gym? Start slow, learn the machines and build a routine without feeling lost.']
+];
+document.getElementById('track').innerHTML = stations.map((s,i)=>`<article class="st"><span class="n">${i+1}</span>${ic[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
+
+const tiles = [['bar','Free weights'],['db','Dumbbell rack'],['run','Cardio'],['pose','Posing practice'],['fire','Training floor'],['seed','Your first day']];
+const gal = document.getElementById('gal');
+function renderGal(srcs){gal.innerHTML = tiles.map((t,i)=>`<figure class="rv">${srcs[i]?`<img alt="" loading="lazy">`:ic[t[0]]}<figcaption>${t[1]}</figcaption></figure>`).join('');
+  gal.querySelectorAll('img').forEach((im,i)=>{im.src=srcs[i];im.alt=tiles[i][1]});}
+renderGal(PHOTOS);
+document.getElementById('pics').addEventListener('change',e=>{const f=[...e.target.files].slice(0,6);renderGal(f.map(x=>URL.createObjectURL(x)));});
+
+const plans = [
+  ['Day pass','Try the floor for a day',['Full gym access','Coach shows you around'],0],
+  ['Monthly','The classic membership',['Unlimited gym access','Workout plan to start','Free weights + machines'],1],
+  ['3 months','Commit to real change',['Everything in Monthly','Progress check-ins','Better value per month'],0],
+  ['Personal coaching','One-on-one results',['Custom training plan','Diet guidance','Posing & prep coaching'],0]
+];
+document.getElementById('plans').innerHTML = plans.map(p=>`<div class="plan rv${p[3]?' hot':''}"><h3>${p[0]}</h3><div>${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[3]?'':' p'}" href="https://wa.me/94712029308?text=${encodeURIComponent('Hi Muscle Factory! I want to know about the '+p[0]+' plan.')}">Ask the price</a></div>`).join('');
+
+const h=document.getElementById('h'),w=document.getElementById('w');
+function bmi(){const v=w.value/((h.value/100)**2);document.getElementById('hv').textContent=h.value;document.getElementById('wv').textContent=w.value;
+  document.getElementById('bmi').textContent=v.toFixed(1);
+  const t=v<18.5?'Underweight — time to build some mass':v<25?'Healthy range — let’s get stronger':v<30?'Overweight — fat-loss station is calling':'Obese range — start easy, start today';
+  document.getElementById('bmit').textContent=t;document.getElementById('pin').style.left=Math.max(0,Math.min(100,(v-12)/(40-12)*100))+'%';}
+h.oninput=w.oninput=bmi;bmi();
+
+const nav=document.getElementById('nav'),fill=document.querySelector('#meter .fill'),plate=document.querySelector('#meter svg');
+function prog(){const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);fill.style.width=p*100+'%';
+  plate.style.transform=`translateX(${p*innerWidth-14}px) rotate(${p*1440}deg)`;nav.classList.toggle('solid',d.scrollTop>40);}
+addEventListener('scroll',prog,{passive:true});prog();
+
+const tr=document.getElementById('track');
+document.getElementById('nx').onclick=()=>tr.scrollBy({left:360,behavior:'smooth'});document.getElementById('pv').onclick=()=>tr.scrollBy({left:-360,behavior:'smooth'});
+
+function count(el){const to=+el.dataset.to,dec=+(el.dataset.dec||0);let s=null;
+  const step=t=>{s??=t;const k=Math.min(1,(t-s)/1600),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){count(x.target);io.unobserve(x.target)}}),{threshold:.6});
+document.querySelectorAll('.cnt').forEach(c=>io.observe(c));
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.gsap&&window.ScrollTrigger&&!calm){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70})}}));}
+  gsap.from('.hero .rv',{y:60,opacity:0,duration:1,stagger:.12,ease:'power4.out'});
+  gsap.from('.scene',{scale:.85,opacity:0,duration:1.2,ease:'back.out(1.6)'});
+  gsap.to('.scene',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.band .rv, footer').forEach(el=>{if(el.closest('.hero'))return;
+    gsap.from(el,{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+  gsap.from('.quote h2',{scale:.8,scrollTrigger:{trigger:'.quote',start:'top 85%',end:'center center',scrub:true}});
+  gsap.utils.toArray('.plan').forEach((p,i)=>gsap.from(p,{y:80,rotate:i%2?3:-3,opacity:0,duration:.8,delay:i*.08,ease:'back.out(1.4)',scrollTrigger:{trigger:'#plans',start:'top 85%'}}));
+  ScrollTrigger.matchMedia({'(min-width: 900px)':()=>{
+    const sec=document.getElementById('line');sec.classList.add('pinned');
+    const tw=gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.st').forEach(c=>gsap.from(c.querySelector('svg'),{rotate:-30,scale:.5,scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 90%',end:'left 50%',scrub:true}}));
+    return()=>{sec.classList.remove('pinned');gsap.set(tr,{clearProps:'x'})};
+  }});
+}
+}
+</script>
+</body>
+</html>
