@@ -17,7 +17,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
 h2{font-size:clamp(34px,5vw,52px)}a{color:inherit}.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--red);transition:transform .2s,background .2s}
+[hidden]{display:none!important}
+.btn{background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--red);transition:transform .2s,background .2s}
 .btn.p{background:var(--red);color:#fff}.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hz);outline-offset:3px}
 .note{font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -34,12 +35,13 @@ nav.solid{background:#141416e6;backdrop-filter:blur(10px)}
 .logo{display:flex;align-items:center;gap:10px;font-family:Anton;font-size:22px;text-decoration:none;margin-right:auto}
 .logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--red);font-style:normal;font-size:18px}
 nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opacity:.85}nav .lk a:hover{opacity:1;color:var(--hz)}
-@media(max-width:820px){nav .lk{display:none}}
+.mbtn{display:none;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff2a;background:none;color:#fff;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:820px){nav .lk{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#141416f7;padding:8px max(5vw,16px) 18px;gap:0;border-bottom:2px solid var(--red)}nav.open .lk{display:flex}nav .lk a{padding:12px 0;font-size:18px}.mbtn{display:inline-flex}nav.open{background:#141416f7}}
 </style>
 <div id="meter" aria-hidden="true"><div class="fill"></div><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#26272c" stroke="#555" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#141416"/><path d="M14 3v5M14 20v5M3 14h5M20 14h5" stroke="#555" stroke-width="2"/></svg></div>
 <nav id="nav"><a class="logo" href="#top"><i>MF</i>Muscle Factory</a>
-<div class="lk"><a href="#line">Training</a><a href="#gallery">Gallery</a><a href="#tools">BMI</a><a href="#join">Join</a><a href="#visit">Visit</a></div>
-<a class="btn p" href="tel:+94712029308">Call now</a></nav>
+<div class="lk"><a href="#line">Training</a><a href="#machines">Machines</a><a href="#plan">My plan</a><a href="#coach">Coach</a><a href="#join">Membership</a><a href="#visit">Visit</a></div>
+<button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn p" href="https://wa.me/94712029308">Join now</a></nav>
 
 <style>
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vw;padding:120px max(5vw,16px) 70px;background:radial-gradient(ellipse at 75% 60%,#ff41222e,transparent 60%),linear-gradient(180deg,#0f0f11,var(--bg))}
@@ -53,20 +55,9 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .spark{animation:spk 1.6s ease-out infinite}@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 .blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .lift{display:grid;gap:14px}.stage{position:relative;width:min(100%,76svh);margin:0 auto}
-.gr{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.34,1.8,.64,1)}#legs{transform-origin:center bottom}#hips{transform-origin:center top}#abs{transition:opacity .7s}
+.hlinks{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff14;border-radius:16px;overflow:hidden}.hlinks a{display:grid;gap:2px;padding:14px 16px;background:#141416;text-decoration:none;height:100%}.hlinks b{font-family:Anton;font-weight:400;font-size:22px}.hlinks span{font-size:14px;color:var(--mute);line-height:1.35}.hlinks a:hover b{color:var(--red)}
+@media(max-width:560px){.hlinks{grid-template-columns:1fr}}
 .grit,.d2,.brow2{display:none}.strain .grit,.strain .d2,.strain .brow2{display:inline}.strain .smile,.strain .brow1{display:none}.d2{animation-delay:.9s}
-.pl{cursor:pointer;transform-box:fill-box;transform-origin:center}.pl:focus-visible{outline:none}.pl:focus-visible rect{stroke:#fff;stroke-width:3}
-.pl.in{animation:plIn .45s cubic-bezier(.34,1.6,.64,1)}@keyframes plIn{from{transform:translateX(var(--dx)) scale(.4);opacity:0}}
-.pl.off{animation:plOff .5s ease-in forwards;pointer-events:none}@keyframes plOff{to{transform:translate(var(--dx),240px) rotate(var(--r));opacity:0}}
-.rack{position:absolute;inset:0;pointer-events:none}
-.rk{position:absolute;pointer-events:auto;width:clamp(56px,9vw,74px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;font:400 clamp(14px,1.8vw,18px)/1 Anton,sans-serif;color:#141416;box-shadow:inset 0 0 0 5px #0003,0 10px 24px #0008;animation:fl 3s ease-in-out infinite;transition:transform .15s}
-.rk::after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#141416;opacity:.55;bottom:14%}
-.rk:hover{transform:scale(1.1)}.rk:active{transform:scale(.92)}
-@keyframes fl{50%{translate:0 -10px}}
-.hud{display:grid;gap:6px;width:min(100%,76svh);margin:0 auto}.hud b{font-family:Anton;font-weight:400;font-size:40px;color:var(--red);line-height:1}
-.mus{display:flex;align-items:center;gap:10px;font-weight:600}.mus i{flex:1;height:10px;border-radius:6px;background:#ffffff18;overflow:hidden}.mus em{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--hz),var(--red));transition:width .7s}
-.hud .note{margin:0}.fly{position:fixed;z-index:70;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 4px #0003}
-.toast{position:absolute;left:50%;top:4%;translate:-50% 0;background:#000c;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.toast.on{opacity:1}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.stage{width:min(100%,60svh)}}
 .hz{background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#141416 22px 44px);padding:6px 0}
 .mq{display:flex;overflow:hidden;background:var(--red);font-family:Anton;font-size:clamp(22px,3vw,34px);white-space:nowrap}
@@ -74,10 +65,11 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </style>
 <header class="hero" id="top">
   <div>
-    <div class="kick rv">Kuliyapitiya's iron gym</div>
+    <div class="kick rv">Kuliyapitiya's serious gym</div>
     <h1 class="rv">Muscle<span>Factory</span></h1>
-    <p class="rv">Walk in raw. Walk out built. A hard-working, friendly gym where Kuliyapitiya comes to lift heavy, get lean and train like it means something.</p>
-    <div class="cta rv"><a class="btn p" href="tel:+94712029308">Call 071 202 9308</a><a class="btn" href="https://wa.me/94712029308">WhatsApp us</a></div>
+    <p class="rv">Machines, free weights and coaches who know your name — plus a training plan built around your body. Walk in raw. Walk out built.</p>
+    <div class="cta rv"><a class="btn p" href="#plan">Build my free plan</a><a class="btn" href="#machines">Machine guide</a></div>
+    <ul class="hlinks rv"><li><a href="#machines"><b>17 machines</b><span>animated how-to guides</span></a></li><li><a href="#plan"><b>4 steps</b><span>to your weekly training plan</span></a></li><li><a href="https://wa.me/94712029308"><b>071 202 9308</b><span>call or WhatsApp the gym</span></a></li></ul>
   </div>
   <div class="lift">
   <div class="stage">
@@ -136,9 +128,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
     </g>
     <g fill="#ffcd1c"><circle class="spark" cx="140" cy="398" r="3" style="--x:-30px;--y:-40px"/><circle class="spark" cx="360" cy="398" r="3" style="--x:30px;--y:-46px;animation-delay:.5s"/><circle class="spark" cx="300" cy="398" r="2.5" style="--x:18px;--y:-30px;animation-delay:1s"/><circle class="spark" cx="190" cy="398" r="2.5" style="--x:-16px;--y:-34px;animation-delay:1.2s"/></g>
   </svg>
-  <div class="rack" id="rack"></div>
   </div>
-  <div class="hud" aria-live="polite"><div><b id="kg">30</b> kg on the bar</div><div class="mus"><span>Muscle</span><i><em id="mus"></em></i></div><p class="note">Tap a plate to load both sides. Tap a plate on the bar to take it off.</p></div>
   </div>
 </header>
 <div class="hz"><div class="mq" aria-hidden="true"><div>LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦ LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦</div></div></div>
@@ -174,9 +164,117 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </section>
 
 <style>
+.kick{color:var(--hz);font-weight:700;display:block;margin-bottom:6px}
+.shead{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:end}.shead p{color:var(--mute);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff22;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}.chip span{font-size:12px;opacity:.6}.chip.on{background:var(--ink);color:#141416;border-color:var(--ink)}
+.eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.eq{position:relative;text-align:left;background:var(--bg2);border:1px solid #ffffff10;border-radius:20px;padding:0 0 18px;color:var(--ink);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:4px;font:inherit;transition:transform .25s,border-color .25s}
+.eq:hover{transform:translateY(-4px);border-color:var(--red)}
+.eq svg{width:100%;aspect-ratio:330/260;background:radial-gradient(ellipse at 50% 75%,#ff41221c,transparent 70%),#18181c;display:block;margin-bottom:10px}
+.eq b,.eq small,.eq em{padding:0 16px}.eq b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.1}.eq small{color:var(--mute);font-size:14px}.eq em{font-style:normal;color:var(--red);font-weight:700;font-size:14px;margin-top:6px}
+.eqc{position:absolute;top:12px;left:12px;background:#000b;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:90;background:#07070ae8;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
+.mbox{position:relative;width:min(1100px,100%);max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;background:#17171b;border-radius:24px;display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #ffffff14}
+.mdemo{background:radial-gradient(ellipse at 50% 75%,#ff412226,transparent 65%),#111114;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.mdemo svg{width:100%;aspect-ratio:330/260}
+.prog{height:4px;background:#ffffff14;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);width:0}
+.mctl{display:flex;gap:8px;flex-wrap:wrap}.mctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff26;background:none;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}.mctl button:hover{border-color:var(--red)}
+.minfo{padding:30px 28px}.minfo h3{font-size:clamp(30px,4vw,44px)}.minfo .note{margin:6px 0 12px}
+.mus2{display:flex;flex-wrap:wrap;gap:6px}.mus2 span{background:#ffcd1c22;color:var(--hz);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.minfo h4{font-family:Anton,sans-serif;font-weight:400;font-size:21px;margin:22px 0 8px}
+.minfo ol,.minfo ul{margin:0;padding-left:20px;display:grid;gap:7px}.minfo .av li::marker{color:var(--red)}
+.minfo .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sets{margin-top:22px;display:flex;justify-content:space-between;align-items:center;background:#ffffff0c;border-radius:14px;padding:12px 16px}.sets span{color:var(--mute)}.sets b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:var(--red)}
+.mx{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:820px){.mbox{grid-template-columns:1fr}.minfo .two{grid-template-columns:1fr}}
+@media(max-width:760px){.shead{grid-template-columns:1fr}}
+</style>
+<section class="band" id="machines"><div class="wrap">
+  <div class="shead"><div><span class="kick">Machine guide</span><h2 class="rv">Know every machine before you touch it.</h2></div>
+  <p>Tap a machine to watch an animated demo, see which muscles it works and learn how to use it safely. Working muscles glow yellow.</p></div>
+  <div class="chips" id="eqChips" role="toolbar" aria-label="Filter machines by body part"></div>
+  <div class="eqgrid" id="eqGrid"></div>
+</div></section>
+<div class="modal" id="eqModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqName" data-lenis-prevent><div class="mbox" data-lenis-prevent>
+  <button class="mx" aria-label="Close">✕</button>
+  <div class="mdemo"><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div>
+    <div class="mctl"><button id="eqPrev">← Previous</button><button id="eqPlay">Pause</button><button id="eqSlow" aria-pressed="false">Slow-mo</button><button id="eqNext">Next →</button></div></div>
+  <div class="minfo"><span class="kick" id="eqCat"></span><h3 id="eqName"></h3><p class="note" id="eqAka"></p><div class="mus2" id="eqMus"></div>
+    <h4>How to use it</h4><ol id="eqHow"></ol>
+    <div class="two"><div><h4>Coach tips</h4><ul id="eqTips"></ul></div><div><h4>Avoid</h4><ul id="eqAvoid" class="av"></ul></div></div>
+    <div class="sets"><span>Starter sets</span><b id="eqSets"></b></div></div>
+</div></div>
+
+<style>
 .quote{background:var(--red);text-align:center}.quote h2{font-size:clamp(44px,8vw,110px);line-height:.95}.quote p{font-weight:600;margin:16px 0 0}
 </style>
 <section class="band quote"><h2 class="rv">Great for your body.<br>Great for your mind.</h2><p class="rv">The Muscle Factory way</p></section>
+
+<style>
+.planwrap{background:var(--bg2);border-radius:28px;padding:clamp(20px,4vw,44px);margin-top:28px;border:1px solid #ffffff0f}
+.dots{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 26px;flex-wrap:wrap}.dots li{flex:1;min-width:100px;padding-top:10px;border-top:4px solid #ffffff1c;color:var(--mute);font-weight:600;font-size:14px}.dots li.on{border-color:var(--red);color:var(--ink)}
+#pf fieldset{border:0;padding:0;margin:0;min-width:0}#pf legend{font-family:Anton,sans-serif;font-size:clamp(28px,3.5vw,38px);margin-bottom:18px;padding:0;line-height:1.1}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fg.two{grid-template-columns:1fr 1fr;margin:18px 0}
+.fl{display:grid;gap:8px;font-weight:600;font-size:15px;align-content:start}.fl.wide{grid-column:1/-1}.fl i{font-style:normal;font-weight:400;color:var(--mute)}
+.fl input{min-height:48px;border-radius:12px;border:1px solid #ffffff22;background:#101013;color:var(--ink);font:16px Barlow,sans-serif;padding:0 14px;width:100%}.fl input:focus{border-color:var(--red);outline:none}
+.unit{position:relative;display:block}.unit input{padding-right:44px}.unit em{position:absolute;right:14px;top:50%;translate:0 -50%;font-style:normal;color:var(--mute)}
+.segs{display:flex;flex-wrap:wrap;gap:8px}.sg,.opt,.mc{position:relative}.sg input,.opt input,.mc input{position:absolute;opacity:0;pointer-events:none}
+.sg span{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #ffffff22;cursor:pointer;font-weight:600;white-space:nowrap}
+.sg input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.sg input:focus-visible+span,.opt input:focus-visible+span,.mc input:focus-visible+span{outline:3px solid var(--hz);outline-offset:2px}
+.segs.big .sg span{min-height:54px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt span{display:grid;gap:4px;align-content:start;height:100%;padding:16px;border-radius:16px;border:1px solid #ffffff22;cursor:pointer}.opt b{font-size:18px}.opt small{color:var(--mute);font-size:14px;line-height:1.4}
+.opt input:checked+span{border-color:var(--red);background:#ff41221a;box-shadow:inset 0 0 0 1px var(--red)}
+#pf h4,.pnotes h4{font-family:Anton,sans-serif;font-weight:400;font-size:22px;margin:24px 0 12px}
+.mapwrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:start;margin-top:22px}
+.bodymap{width:100%}.bodymap .sil *{fill:#2c2e35}.bm *{fill:#3b3e47;stroke:#141416;stroke-width:2;cursor:pointer;transition:fill .25s}.bm:hover *{fill:#575b66}.bm.on *{fill:var(--red)}.bodymap text{fill:var(--mute);font:600 13px Barlow,sans-serif}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.mc span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff22;cursor:pointer;font-weight:600}.mc span::before{content:"";width:16px;height:16px;border-radius:4px;border:2px solid #ffffff55}
+.mc input:checked+span{border-color:var(--red)}.mc input:checked+span::before{background:var(--red);border-color:var(--red)}.mc.cardio input:checked+span{border-color:var(--hz)}.mc.cardio input:checked+span::before{background:var(--hz);border-color:var(--hz)}
+.err{color:#ff8a75;min-height:1.4em;font-weight:600;margin:16px 0 8px}
+.pnav{display:flex;gap:12px}.pnav #pNext{margin-left:auto}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}.phead h3{font-size:clamp(28px,3.6vw,44px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.tags span{background:#ffffff12;border-radius:999px;padding:4px 12px;font-size:14px;overflow-wrap:anywhere}
+.pact{display:flex;flex-wrap:wrap;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#ffffff12;border-radius:18px;overflow:hidden;margin:24px 0}.kpis div{background:#121215;padding:18px}.kpis b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--red);line-height:1.1;white-space:nowrap}.kpis span{color:var(--mute);font-size:14px}
+.week{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week li{background:#121215;border-radius:12px;padding:10px;font-size:13px;color:var(--mute);display:grid;gap:2px;line-height:1.3}.week li b{color:var(--ink);font-size:14px}.week li.tr{background:#ff41221f;box-shadow:inset 0 0 0 1px #ff412266}.week li.tr span{color:var(--ink)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.dcard{background:#121215;border-radius:20px;padding:20px;border:1px solid #ffffff10}.dcard header span{color:var(--hz);font-weight:700;font-size:14px}.dcard h4{font-family:Anton,sans-serif;font-weight:400;margin:4px 0 6px;font-size:24px;line-height:1.15}
+.dcard table{width:100%;border-collapse:collapse;font-size:15px}.dcard th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:6px 0;border-bottom:1px solid #ffffff18}.dcard th:nth-child(n+2){text-align:right}
+.dcard td{padding:9px 0;border-bottom:1px solid #ffffff0d;vertical-align:top}.dcard .num{text-align:right;white-space:nowrap;padding-left:10px}.dcard tr.cd td{color:var(--hz)}
+.how{background:none;border:0;color:var(--ink);font:600 15px Barlow,sans-serif;text-align:left;padding:0;cursor:pointer}.how em{font-style:normal;color:var(--red);font-size:13px;margin-left:4px;white-space:nowrap}.how:hover em{text-decoration:underline}
+.wu{font-size:14px;color:var(--mute);margin:8px 0}
+.pnotes{margin-top:22px;background:#121215;border-radius:20px;padding:20px}.pnotes h4{margin-top:0!important}.pnotes ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+@media(max-width:900px){.fg,.opts{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:1fr}.mapwrap{grid-template-columns:1fr}.bodymap{max-width:340px;margin:0 auto}.kpis{grid-template-columns:1fr 1fr}.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.fg,.fg.two,.opts{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.dcard table{font-size:14px}}
+</style>
+<section class="band" id="plan"><div class="wrap">
+  <div class="shead"><div><span class="kick">Free plan builder</span><h2 class="rv">Your profile. Your weekly plan.</h2></div>
+  <p>Add your body stats, pick a goal and the body area you want to train, and get a full weekly schedule with sets, reps and rest times. Every machine in it links to its how-to demo.</p></div>
+  <div class="planwrap" id="planApp"></div>
+</div></section>
+
+<style>
+.coach{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:start}.coach>div>p{color:var(--mute)}
+.csteps{list-style:none;padding:0;margin:24px 0;display:grid;gap:16px;counter-reset:c}.csteps li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:2px 14px}
+.csteps li::before{content:counter(c);grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:20px}.csteps span{color:var(--mute)}
+.bank{background:linear-gradient(150deg,#26262c,#141418);border:1px solid #ffffff1a;border-radius:24px;padding:28px;position:relative;overflow:hidden}.bank::after{content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border-radius:50%;background:#ff41222e;pointer-events:none}
+.fee span{color:var(--mute)}.fee b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:44px;color:var(--red);line-height:1.1}
+.bank dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:20px 0}.bank dt{color:var(--mute)}.bank dd{margin:0;font-weight:700;overflow-wrap:anywhere}.accno{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:.04em}
+.blank{color:#8b8a86!important;font-style:italic;font-weight:500!important;font-family:Barlow,sans-serif!important;letter-spacing:0!important}
+@media(max-width:820px){.coach{grid-template-columns:1fr}}
+</style>
+<section class="band" id="coach" style="background:linear-gradient(180deg,#101012,var(--bg))"><div class="wrap coach">
+  <div><span class="kick">Coach-made schedule</span><h2 class="rv">Want a coach to build your schedule?</h2>
+    <p>The free plan follows fixed training rules. For a schedule made personally by a Muscle Factory coach — checked against your body, goal and any injuries — pay the schedule fee and message us on WhatsApp.</p>
+    <ol class="csteps"><li><b>Pay the schedule fee</b><span>Transfer it to the account shown here.</span></li><li><b>Send the slip on WhatsApp</b><span>Tap the button — your profile details are added to the message for you.</span></li><li><b>Get your schedule</b><span>A coach replies on WhatsApp with your personal plan.</span></li></ol>
+    <a class="btn p" id="waCoach" href="https://wa.me/94712029308">WhatsApp: I want a schedule</a><p class="note" id="coachWho"></p></div>
+  <div class="bank rv"><div class="fee"><span>Schedule fee</span><b id="payFee">To be added</b></div>
+    <dl><dt>Bank</dt><dd id="payBank"></dd><dt>Account name</dt><dd id="payName"></dd><dt>Account no.</dt><dd id="payNo" class="accno"></dd><dt>Branch</dt><dd id="payBranch"></dd></dl>
+    <button class="btn" id="copyAcc" type="button" hidden>Copy number</button><p class="note">Always confirm account details with the gym by phone before paying.</p></div>
+</div></section>
 
 <style>
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:30px}
@@ -194,21 +292,6 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
   <span class="note">Drop in real photos of the floor to preview them here. For the live site, list image paths in the PHOTOS array in the script.</span></div>
 </div></section>
 
-<style>
-.tool{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;background:var(--bg2);border-radius:28px;padding:clamp(24px,4vw,48px)}
-.tool form{display:grid;gap:14px}.tool label{font-weight:600;display:grid;gap:6px}
-.tool input[type=range]{accent-color:var(--red);height:44px}.res b{font-family:Anton;font-weight:400;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--red)}
-.gauge{height:14px;border-radius:9px;background:linear-gradient(90deg,#3fa9f5 0 22%,#45c46b 22% 52%,var(--hz) 52% 72%,var(--red) 72%);position:relative;margin:18px 0 6px}
-.gauge i{position:absolute;top:-6px;width:6px;height:26px;border-radius:3px;background:#fff;transition:left .4s;transform:translateX(-3px)}
-@media(max-width:700px){.tool{grid-template-columns:1fr}}
-</style>
-<section class="band" id="tools"><div class="wrap tool">
-  <div class="res" aria-live="polite"><div class="kick" style="color:var(--hz);font-weight:700">Quality check</div><b id="bmi">22.9</b><div class="gauge"><i id="pin"></i></div><p id="bmit" style="font-size:20px;font-weight:600;margin:8px 0 4px"></p><p class="note">BMI is a rough guide only. Ask a coach about a plan that fits your body.</p></div>
-  <form id="bf" onsubmit="return false"><h2>Check your starting point</h2>
-    <label>Height: <span id="hv">170</span> cm<input id="h" type="range" min="130" max="210" value="170"></label>
-    <label>Weight: <span id="wv">66</span> kg<input id="w" type="range" min="35" max="160" value="66"></label>
-  </form>
-</div></section>
 
 <style>
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
@@ -257,6 +340,8 @@ footer .logo{color:var(--ink)}
 </style>
 <footer><a class="logo" href="#top"><i>MF</i>Muscle Factory Kuliyapitiya</a><span>© 2026 Muscle Factory · Built strong in Kuliyapitiya</span></footer>
 
+<script src="js/guide.js"></script>
+<script src="js/plan.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -298,47 +383,23 @@ const plans = [
 ];
 document.getElementById('plans').innerHTML = plans.map(p=>`<div class="plan rv${p[3]?' hot':''}"><h3>${p[0]}</h3><div>${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[3]?'':' p'}" href="https://wa.me/94712029308?text=${encodeURIComponent('Hi Muscle Factory! I want to know about the '+p[0]+' plan.')}">Ask the price</a></div>`).join('');
 
-const h=document.getElementById('h'),w=document.getElementById('w');
-function bmi(){const v=w.value/((h.value/100)**2);document.getElementById('hv').textContent=h.value;document.getElementById('wv').textContent=w.value;
-  document.getElementById('bmi').textContent=v.toFixed(1);
-  const t=v<18.5?'Underweight — time to build some mass':v<25?'Healthy range — let’s get stronger':v<30?'Overweight — fat-loss station is calling':'Obese range — start easy, start today';
-  document.getElementById('bmit').textContent=t;document.getElementById('pin').style.left=Math.max(0,Math.min(100,(v-12)/(40-12)*100))+'%';}
-h.oninput=w.oninput=bmi;bmi();
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---- Load-the-bar lifter ----
 const PL={20:{w:16,h:86,c:'#ff4122'},10:{w:13,h:70,c:'#ffcd1c'},5:{w:10,h:54,c:'#45c46b'},2.5:{w:8,h:40,c:'#7fd1ff'}};
 const CAP=86,BAR=20,MAXLOAD=160;
-let stack=[5];
+let stack=[20,20,10];
 const scene=document.getElementById('scene'),pL=document.getElementById('pL'),pR=document.getElementById('pR'),stage=document.querySelector('.stage');
-const toast=document.createElement('div');toast.className='toast';stage.appendChild(toast);
-let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400);}
-const pos=[['20','top:30%;left:0;animation-delay:0s'],['10','top:30%;right:0;animation-delay:-.8s'],['5','bottom:12%;left:0;animation-delay:-1.6s'],['2.5','bottom:12%;right:0;animation-delay:-2.3s']];
-document.getElementById('rack').innerHTML=pos.map(([k,st])=>`<button class="rk" data-kg="${k}" style="${st};background:${PL[k].c}" aria-label="Load ${k} kilogram plates">${k}</button>`).join('');
-const used=()=>stack.reduce((a,k)=>a+PL[k].w+1,0);
-function plateSvg(k,i,x,side,cls){const p=PL[k];return `<g class="pl ${cls}" data-i="${i}" tabindex="0" role="button" aria-label="Remove ${k} kilogram plates" style="--dx:${side*40}px;--r:${side*70}deg"><rect x="${x}" y="${151-p.h/2}" width="${p.w}" height="${p.h}" rx="3" fill="${p.c}" stroke="#141416" stroke-width="1.5"/><rect x="${x+p.w/2-1}" y="${151-p.h/2+6}" width="2" height="${p.h-12}" fill="#0003"/></g>`;}
+function plateSvg(k,i,x){const p=PL[k];return `<g><rect x="${x}" y="${151-p.h/2}" width="${p.w}" height="${p.h}" rx="3" fill="${p.c}" stroke="#141416" stroke-width="1.5"/><rect x="${x+p.w/2-1}" y="${151-p.h/2+6}" width="2" height="${p.h-12}" fill="#0003"/></g>`;}
 function draw(fresh){let l=155,r=345,a='',b='';
-  stack.forEach((k,i)=>{const w=PL[k].w;l-=w+1;a+=plateSvg(k,i,l,-1,i===fresh?'in':'');b+=plateSvg(k,i,r,1,i===fresh?'in':'');r+=w+1;});
+  stack.forEach((k,i)=>{const w=PL[k].w;l-=w+1;a+=plateSvg(k,i,l);b+=plateSvg(k,i,r);r+=w+1;});
   pL.innerHTML=a;pR.innerHTML=b;grow();}
-let mT=0;
-function grow(){const side=stack.reduce((a,k)=>a+ +k,0),tot=BAR+side*2;mT=Math.min(1,side*2/MAXLOAD);
-  $('kg').textContent=tot;$('mus').style.width=(10+mT*90)+'%';if(calm&&typeof frame==='function')requestAnimationFrame(frame);}
-function add(k){if(used()+PL[k].w+1>CAP){say('Bar is full! Strip some plates');return;}stack.push(k);draw(stack.length-1);}
-function flyThen(btn,k){if(calm){add(k);return;}
-  const b=btn.getBoundingClientRect(),sz=b.width*.7;let done=0;
-  ['cL','cR'].forEach(id=>{const t=document.getElementById(id).getBoundingClientRect(),f=document.createElement('div');
-    f.className='fly';f.style.cssText=`width:${sz}px;height:${sz}px;left:${b.left+b.width/2-sz/2}px;top:${b.top+b.height/2-sz/2}px;background:${PL[k].c}`;document.body.appendChild(f);
-    const dx=t.left+t.width/2-(b.left+b.width/2),dy=t.top+t.height/2-(b.top+b.height/2);
-    f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx/2}px,${dy/2-70}px) scale(.8) rotate(180deg)`},{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(360deg)`}],{duration:520,easing:'ease-in'}).onfinish=()=>{f.remove();if(++done===2)add(k)};});}
-document.getElementById('rack').addEventListener('click',e=>{const b=e.target.closest('.rk');if(!b)return;
-  if(used()+PL[b.dataset.kg].w+1>CAP){say('Bar is full! Strip some plates');return;}flyThen(b,b.dataset.kg);});
-function strip(i){i=+i;scene.querySelectorAll(`.pl[data-i="${i}"]`).forEach(g=>g.classList.add('off'));
-  setTimeout(()=>{stack.splice(i,1);draw(-1);if(!stack.length)say('Just the bar. Load him up!');},calm?0:380);}
-scene.addEventListener('click',e=>{const g=e.target.closest('.pl');if(g&&!g.classList.contains('off'))strip(g.dataset.i);});
+let mT=.72;
+function grow(){}
 const $=id=>document.getElementById(id);
 draw(-1);
 // ---- Lifter rig: IK arms, push-press cycle, bar whip ----
-let mS=0,mV=0,last=performance.now(),clock=0,tw=-9,prevP=0,running=true;
+let mS=.72,mV=0,last=performance.now(),clock=0,tw=-9,prevP=0,running=true;
 const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
 function limb(ax,ay,bx,by,wa,wb,bo,bi){const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,mx=(ax+bx)/2,my=(ay+by)/2,wm=(wa+wb)/4,co=wm+2*bo,ci=wm+2*bi;
   return `M${P(ax+nx*wa/2,ay+ny*wa/2)}Q${P(mx+nx*co,my+ny*co)} ${P(bx+nx*wb/2,by+ny*wb/2)}A${(wb/2).toFixed(1)} ${(wb/2).toFixed(1)} 0 0 0 ${P(bx-nx*wb/2,by-ny*wb/2)}Q${P(mx-nx*ci,my-ny*ci)} ${P(ax-nx*wa/2,ay-ny*wa/2)}A${(wa/2).toFixed(1)} ${(wa/2).toFixed(1)} 0 0 0 ${P(ax+nx*wa/2,ay+ny*wa/2)}Z`;}
@@ -399,8 +460,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   if(running&&!calm)requestAnimationFrame(frame);}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}running=v;}).observe(stage);
 requestAnimationFrame(frame);
-scene.addEventListener('keydown',e=>{const g=e.target.closest('.pl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();strip(g.dataset.i);}});
 
+{const mb=document.getElementById('mbtn'),nv=document.getElementById('nav');mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';};nv.querySelectorAll('.lk a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='☰';}));}
 const nav=document.getElementById('nav'),fill=document.querySelector('#meter .fill'),plate=document.querySelector('#meter svg');
 function prog(){const d=document.documentElement,p=d.scrollTop/(d.scrollHeight-d.clientHeight||1);fill.style.width=p*100+'%';
   plate.style.transform=`translateX(${p*innerWidth-14}px) rotate(${p*1440}deg)`;nav.classList.toggle('solid',d.scrollTop>40);}
