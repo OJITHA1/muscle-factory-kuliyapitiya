@@ -17,20 +17,22 @@ const tempo=p=>p<.4?ss(p/.4):p<.5?1:p<.95?1-ss((p-.5)/.45):0;
 
 /* ---------- drawing helpers ---------- */
 const F='#3d4049',F2='#5d626d',PAD='#22232a',CAB='#cfd2d8',ST='#2c2e35';
-const Ln=(a,b,w,c,o='')=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${o?` opacity="${o}"`:''}/>`;
-const Rc=(x,y,w,h,c,rx=3)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}" fill="${c}"/>`;
+const Ln=(a,b,w,c,o='')=>{let s=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${o?` opacity="${o}"`:''}/>`;
+  if((c===F||c===F2)&&w>=5){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ox=dy/l*w*.22,oy=-dx/l*w*.22;s+=`<line x1="${f1(a[0]+ox)}" y1="${f1(a[1]+oy)}" x2="${f1(b[0]+ox)}" y2="${f1(b[1]+oy)}" stroke="#9aa0ad" stroke-opacity=".35" stroke-width="${f1(w*.25)}" stroke-linecap="round"/>`;}return s;};
+const Rc=(x,y,w,h,c,rx=3)=>c===PAD?`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}" fill="url(#gPad)" stroke="#0b0b0e" stroke-width=".8"/><rect x="${f1(x+2)}" y="${f1(y+2)}" width="${f1(Math.max(0,w-4))}" height="${f1(Math.max(0,h-4))}" rx="${Math.max(0,rx-1)}" fill="none" stroke="#ffffff1c" stroke-width=".7" stroke-dasharray="2 2"/>`
+  :`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}" fill="${c===ST?'url(#gPlate)':c==='#ff4122'?'url(#gRed)':c}"/>`;
 const Ci=(p,r,c,st='')=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}" fill="${c}"${st}/>`;
 const FLOOR=262;
 function stack(x,lift){let s=Ln([x+4,FLOOR],[x+4,FLOOR-118],2,'#777')+Ln([x+26,FLOOR],[x+26,FLOOR-118],2,'#777');
   for(let i=0;i<11;i++){const y=FLOOR-9*(i+1)-(i>=7?lift:0);s+=Rc(x,y,30,8,i>=7?'#ff4122':ST,1.5)+Rc(x+2,y+1.5,26,1.4,'#ffffff18',0);}
   return s+Rc(x+11,FLOOR-112-lift,8,12,'#888',2);}
 const top=(x,lift)=>[x+15,FLOOR-112-lift];
-function plate(p,r){return Ci(p,r,'#1b1c21',' stroke="#ff4122" stroke-width="3"')+Ci(p,r*.62,'none',' stroke="#3a3c44" stroke-width="2"')+Ci(p,3.5,'#9a9da5');}
+function plate(p,r){return Ci(p,r,'url(#gRub)',' stroke="#ff4122" stroke-width="3"')+Ci(p,r*.62,'none',' stroke="#454852" stroke-width="2"')+`<path d="M${f1(p[0]-r*.7)} ${f1(p[1]-r*.45)}A${r*.82} ${r*.82} 0 0 1 ${f1(p[0]+r*.2)} ${f1(p[1]-r*.8)}" stroke="#ffffff2e" stroke-width="2" fill="none" stroke-linecap="round"/>`+Ci(p,4,'#c3c6cd',' stroke="#6b6f78" stroke-width="1.5"');}
 const db=p=>Ci(p,9,'#1b1c21',' stroke="#5d626d" stroke-width="2.5"')+Ci(p,2.5,'#9a9da5');
 const pulley=p=>Ci(p,5,'#777',' stroke="#2c2e35" stroke-width="2"');
 
 /* ---------- athlete rig ---------- */
-const SK1='#d49a6b',SK2='#9e6440',TOP='#e8371b',TOP2='#a8240f',SHO='#1d1f24',SHOE='#efede8',BEARD='#231a15';
+const SKIN='url(#gSk)',SKIN2='url(#gSk2)',BEARD='#211813',DEF='#6e3b1f';
 function solve(q){
   let H,K,A,K2,A2;
   if(q.ax!=null){A=[q.ax,q.ay];K=sub(A,dir(q.s,50));H=sub(K,dir(q.h,52));}
@@ -42,27 +44,47 @@ function solve(q){
   if(q.hand2){W2=q.hand2;E2=ik2(S,W2,40,38,q.eb??1);}else if(q.u2!=null){E2=add(S,dir(q.u2,40));W2=add(E2,dir(q.f2,38));}else{E2=E;W2=W;}
   const T=add(A,dir(q.ft??ang(K,A)+90,15)),T2=add(A2,dir(q.ft2??q.ft??ang(K2,A2)+90,15));
   return {H,K,A,K2,A2,S,Hd,E,W,E2,W2,T,T2,t:q.t};}
-function leg(H,K,A,T,c,dark){return Ln(H,K,19,c)+Ln(K,A,14,c)+Ln(H,add(H,[(K[0]-H[0])*.5,(K[1]-H[1])*.5]),22,dark?'#141519':SHO)+Ln(A,T,8,SHOE)+Ln(add(A,[0,3]),add(T,[0,3]),3,'#ff4122');}
-function arm(S,E,W,c){return Ln(S,E,14,c)+Ln(E,W,11,c)+Ci(W,6.2,c);}
-const GLOW='#ffcd1c';
-function body(P,hl){const t=P.t,fr=t-90,bk=t+90;let s='';
-  s+=arm(P.S,P.E2,P.W2,SK2)+leg(P.H,P.K2,P.A2,P.T2,SK2,1);
-  const hb=add(P.H,dir(bk,11)),hf=add(P.H,dir(fr,12)),cf=add(add(P.S,dir(fr,15)),dir(t,-16)),sf=add(P.S,dir(fr,9)),sb=add(P.S,dir(bk,13)),mb=add(add(P.H,dir(t,34)),dir(bk,12));
-  const tor=`M${f1(hb[0])} ${f1(hb[1])}L${f1(hf[0])} ${f1(hf[1])}Q${f1(cf[0]-(cf[0]-hf[0])*.1)} ${f1(cf[1]+(hf[1]-cf[1])*.35)} ${f1(cf[0])} ${f1(cf[1])}Q${f1(sf[0])} ${f1(sf[1])} ${f1(sf[0])} ${f1(sf[1])}L${f1(sb[0])} ${f1(sb[1])}Q${f1(mb[0])} ${f1(mb[1])} ${f1(hb[0])} ${f1(hb[1])}Z`;
-  s+=`<path d="${tor}" fill="${TOP}"/><path d="${tor}" fill="none" stroke="${TOP2}" stroke-width="1.2"/>`;
-  if(hl.includes('torso'))s+=`<path d="${tor}" fill="${GLOW}" opacity=".35"/>`;
-  s+=Ci(P.H,12.5,SHO);
-  s+=Ln(P.S,P.Hd,10,SK1)+Ci(P.Hd,11.5,SK1);
-  // beard arc (front-lower half of the head) + eye + ear
-  let b='';for(let a=fr-20;a<=t+215;a+=15){const p=add(P.Hd,dir(a,9.2));b+=(b?'L':'M')+f1(p[0])+' '+f1(p[1]);}
-  s+=`<path d="${b}" fill="none" stroke="${BEARD}" stroke-width="6" stroke-linecap="round"/>`+Ci(add(add(P.Hd,dir(fr,6.5)),dir(t,3)),1.4,'#1c1512')+Ci(add(P.Hd,dir(bk,1.5)),2.4,SK2);
-  s+=leg(P.H,P.K,P.A,P.T,SK1);
-  if(hl.includes('thigh'))s+=Ln(add(P.H,[(P.K[0]-P.H[0])*.66,(P.K[1]-P.H[1])*.66]),P.K,14,GLOW,'.42');
-  if(hl.includes('shin'))s+=Ln(P.K,P.A,10,GLOW,'.42');
-  s+=arm(P.S,P.E,P.W,SK1);
-  if(hl.includes('delt'))s+=Ci(P.S,8.5,GLOW,' opacity=".5"');
-  if(hl.includes('uarm'))s+=Ln(P.S,P.E,10,GLOW,'.42');
-  if(hl.includes('farm'))s+=Ln(P.E,P.W,8,GLOW,'.42');
+
+function limb(a,b,wa,wb,bo,bi){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,wm=(wa+wb)/4,co=wm+2*bo,ci=wm+2*bi,P=(x,y)=>f1(x)+' '+f1(y);
+  return `M${P(a[0]+nx*wa/2,a[1]+ny*wa/2)}Q${P(mx+nx*co,my+ny*co)} ${P(b[0]+nx*wb/2,b[1]+ny*wb/2)}A${f1(wb/2)} ${f1(wb/2)} 0 0 0 ${P(b[0]-nx*wb/2,b[1]-ny*wb/2)}Q${P(mx-nx*ci,my-ny*ci)} ${P(a[0]-nx*wa/2,a[1]-ny*wa/2)}A${f1(wa/2)} ${f1(wa/2)} 0 0 0 ${P(a[0]+nx*wa/2,a[1]+ny*wa/2)}Z`;}
+const pth=(d,fill,x='')=>`<path d="${d}" fill="${fill}"${x}/>`;
+function smooth(pts){let d='';const n=pts.length;for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=i?`Q${f1(p[0])} ${f1(p[1])} ${f1(m[0])} ${f1(m[1])}`:`M${f1(m[0])} ${f1(m[1])}`;}
+  const p=pts[0],m=[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2];return d+`Q${f1(p[0])} ${f1(p[1])} ${f1(m[0])} ${f1(m[1])}Z`;}
+// muscle-line along a limb on the minus-n (front) side
+function mline(a,b,off,t0=.25,t1=.8){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=dy/l*off,ny=-dx/l*off,p=t=>[a[0]+dx*t+nx,a[1]+dy*t+ny],m=p((t0+t1)/2);
+  return `<path d="M${f1(p(t0)[0])} ${f1(p(t0)[1])}Q${f1(m[0]+nx*.6)} ${f1(m[1]+ny*.6)} ${f1(p(t1)[0])} ${f1(p(t1)[1])}" stroke="${DEF}" stroke-width="1.1" fill="none" opacity=".55" stroke-linecap="round"/>`;}
+function shoe(A,T){const l=Math.hypot(T[0]-A[0],T[1]-A[1])||1,fd=[(T[0]-A[0])/l,(T[1]-A[1])/l],up=[fd[1],-fd[0]],X=(p,a,b)=>[p[0]+fd[0]*a+up[0]*b,p[1]+fd[1]*a+up[1]*b];
+  const pts=[X(A,-7,4),X(A,3,7),X(T,-2,5),X(T,4,1),X(T,4,-3.5),X(A,-8,-3.5)];
+  return `<path d="M${pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}Z" fill="#efede8" stroke="#a9acb3" stroke-width=".8" stroke-linejoin="round"/>`+Ln(X(A,-8,-3),X(T,4,-3),2.6,'#ff4122')+Ln(X(A,1,3.5),X(T,-4,2.5),1,'#c9ccd2');}
+function legS(H,K,A,T,far,hl,g){const sk=far?SKIN2:SKIN,th=limb(H,K,24,15,3.5,5),sh=limb(K,A,15,9,5.5,1.2),mid=[H[0]+(K[0]-H[0])*.48,H[1]+(K[1]-H[1])*.48];
+  let s=pth(sh,sk)+pth(th,sk);
+  if(!far){s+=mline(H,K,4,.55,.92)+mline(K,A,-3.5,.12,.5);if(hl.includes('thigh'))s+=pth(th,'#ffb13b',` opacity="${g}"`);if(hl.includes('shin'))s+=pth(sh,'#ffb13b',` opacity="${g}"`);}
+  s+=pth(limb(H,mid,28,24,3,3),far?'#a3200c':'url(#gShort)')+Ci(H,14,far?'#a3200c':'url(#gShort)');
+  return s+shoe(A,T);}
+function armS(S,E,W,far,hl,g){const sk=far?SKIN2:SKIN,ua=limb(S,E,16,11,3,4.5),fa=limb(E,W,13,8,2.5,3);
+  let s=pth(fa,sk)+pth(ua,sk)+`<ellipse cx="${f1(W[0])}" cy="${f1(W[1])}" rx="6.5" ry="6" fill="${sk}"/>`;
+  if(!far){s+=mline(S,E,-4,.3,.85);if(hl.includes('uarm'))s+=pth(ua,'#ffb13b',` opacity="${g}"`);if(hl.includes('farm'))s+=pth(fa,'#ffb13b',` opacity="${g}"`);}
+  s+=Ci(S,9.5,sk);if(!far&&hl.includes('delt'))s+=Ci(S,9.5,'#ffb13b',` opacity="${g}"`);
+  return s;}
+function body(P,hl,g=.4){const t=P.t,u=dir(t,1),f=dir(t-90,1),pt=(a,b)=>[P.H[0]+u[0]*a+f[0]*b,P.H[1]+u[1]*a+f[1]*b];let s='';
+  // contact shadow
+  const fy=Math.max(P.A[1],P.A2[1]);if(fy>FLOOR-14)s+=`<ellipse cx="${f1((P.A[0]+P.A2[0]+P.H[0])/3)}" cy="${FLOOR+2}" rx="46" ry="5" fill="#000" opacity=".55" filter="url(#gBlur)"/>`;
+  s+=armS(P.S,P.E2,P.W2,1,hl,g)+legS(P.H,P.K2,P.A2,P.T2,1,hl,g);
+  const tor=smooth([[0,-12],[11,-14],[24,-10],[40,-13],[55,-16],[66,-11],[71,-2],[68,8],[60,15],[50,18],[42,14],[32,12.5],[20,12],[8,13],[0,12]].map(([a,b])=>pt(a,b)));
+  s+=pth(tor,SKIN);
+  const ln=(a,b,c,d)=>`M${f1(pt(a,b)[0])} ${f1(pt(a,b)[1])}L${f1(pt(c,d)[0])} ${f1(pt(c,d)[1])}`;
+  s+=`<path d="M${f1(pt(42,15)[0])} ${f1(pt(42,15)[1])}Q${f1(pt(42,6)[0])} ${f1(pt(42,6)[1])} ${f1(pt(50,1)[0])} ${f1(pt(50,1)[1])}${ln(34,12,34,6)}${ln(26,12,26,6.5)}${ln(18,12,18,7)}${ln(52,-12,36,-9)}${ln(40,9,22,9)}" stroke="${DEF}" stroke-width="1.2" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  if(hl.includes('torso'))s+=pth(tor,'#ffb13b',` opacity="${g}"`);
+  s+=`<path d="${smooth([[0,-13],[6,-13],[6,13],[0,13],[-4,0]].map(([a,b])=>pt(a,b)))}" fill="#141416"/>`;
+  s+=legS(P.H,P.K,P.A,P.T,0,hl,g);
+  // neck + head (side profile, bald, full beard)
+  const nk=dir(t+(P.nk||0),1),hf=dir(t+(P.nk||0)-90,1),Hd=P.Hd,hp=(a,b)=>[Hd[0]+nk[0]*a+hf[0]*b,Hd[1]+nk[1]*a+hf[1]*b];
+  s+=pth(limb(add(P.S,[nk[0]*-2,nk[1]*-2]),hp(-7,-1),15,12,1.5,.5),SKIN);
+  s+=Ci(Hd,11.5,SKIN)+pth(smooth([[2,9],[-3,12.5],[-9,10.5],[-11,4],[-9,-3],[-4,-1]].map(([a,b])=>hp(a,b))),SKIN);
+  s+=pth(smooth([[-1,-5.5],[1.5,4],[-1,11],[-6,13],[-12,9.5],[-12.5,2],[-9,-4],[-5,-6]].map(([a,b])=>hp(a,b))),BEARD);
+  s+=`<path d="M${f1(hp(3,10.5)[0])} ${f1(hp(3,10.5)[1])}L${f1(hp(-1,14)[0])} ${f1(hp(-1,14)[1])}L${f1(hp(-2.5,10.5)[0])} ${f1(hp(-2.5,10.5)[1])}Z" fill="#c4865a"/>`;
+  s+=`<ellipse cx="${f1(hp(0,-3)[0])}" cy="${f1(hp(0,-3)[1])}" rx="2.6" ry="3.6" fill="#b37750"/>`+Ci(hp(3.5,7),1.3,'#1c1512')+Ln(hp(6,5),hp(5.5,9.5),1.4,'#1c1512')+Ci(hp(6.5,-2),3,'#fff',' opacity=".18"');
+  s+=armS(P.S,P.E,P.W,0,hl,g);
   return s;}
 
 /* ---------- the machines ---------- */
@@ -193,11 +215,22 @@ const EX=[
 EX.forEach(e=>{e.find=e.find||null;});
 window.MF_EX=EX;
 
-function frameSVG(e,p,time){let q;
-  if(e.cyc)q=e.pose(p);else q=mix(e.A,e.B,tempo(p));
+function frameSVG(e,p,time){let q,k;
+  if(e.cyc){q=e.pose(p);k=.5+.5*Math.sin(p*2*Math.PI);}else{k=tempo(p);q=mix(e.A,e.B,k);}
+  if(q.t!=null)q.t+=Math.sin((time||0)*2.3)*.6;
   if(e.pre)q=e.pre(Object.assign({},q));
-  const P=solve(q);
-  return `<line x1="40" y1="${FLOOR+1}" x2="360" y2="${FLOOR+1}" stroke="#2e3038" stroke-width="2"/>`+(e.eq?e.eq(P,q,time||0):'')+body(P,e.hl||[])+(e.fr?e.fr(P,q):'');}
+  const P=solve(q),g=(.06+.3*k).toFixed(2);
+  return `<rect x="40" y="${FLOOR}" width="330" height="40" fill="url(#gFloor)"/><line x1="40" y1="${FLOOR+1}" x2="370" y2="${FLOOR+1}" stroke="#34363e" stroke-width="1.5"/>`+(e.eq?e.eq(P,q,time||0):'')+body(P,e.hl||[],g)+(e.fr?e.fr(P,q):'');}
+if(!document.getElementById('mfDefs'))document.body.insertAdjacentHTML('afterbegin',`<svg id="mfDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gSk" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ecb688"/><stop offset=".5" stop-color="#c98b5c"/><stop offset="1" stop-color="#83502f"/></radialGradient>
+<radialGradient id="gSk2" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#b47a50"/><stop offset=".6" stop-color="#8e5b37"/><stop offset="1" stop-color="#5a341d"/></radialGradient>
+<linearGradient id="gShort" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a38"/><stop offset="1" stop-color="#b81f0b"/></linearGradient>
+<linearGradient id="gPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43444e"/><stop offset=".45" stop-color="#25262d"/><stop offset="1" stop-color="#141419"/></linearGradient>
+<linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565a65"/><stop offset=".5" stop-color="#2d2f36"/><stop offset="1" stop-color="#1a1b20"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7350"/><stop offset="1" stop-color="#c2210c"/></linearGradient>
+<radialGradient id="gRub" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#2e3038"/><stop offset="1" stop-color="#121317"/></radialGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232329"/><stop offset="1" stop-color="#232329" stop-opacity="0"/></linearGradient>
+<filter id="gBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>`);
 window.MF_frame=frameSVG;
 
 /* ---------- UI: grid + modal ---------- */
