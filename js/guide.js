@@ -213,6 +213,8 @@ const EX=[
  eq:()=>Ln([136,FLOOR],[136,30],8,F)+Ln([264,FLOOR],[264,30],8,F)+Ln([130,34],[270,34],6,F2)}
 ];
 EX.forEach(e=>{e.find=e.find||null;});
+const PH={lat:'lat',legpress:'legpress',deadlift:'deadlift',squat:'grip',tread:'cardio',bike:'cardio',rower:'floor',curl:'weights',pushdown:'machines',legraise:'pull'},CPH={Back:'lat',Chest:'machines',Shoulders:'pull',Arms:'weights',Legs:'legpress',Core:'pull',Cardio:'cardio'};
+EX.forEach(e=>e.photo='img/'+(PH[e.id]||CPH[e.cat])+'.jpg');
 window.MF_EX=EX;
 
 // contact point that the path follows: hands by default, feet for leg machines
@@ -253,7 +255,7 @@ const cats=['All','Chest','Back','Shoulders','Arms','Legs','Core','Cardio'];
 let cur='All';
 chips.innerHTML=cats.map(c=>`<button class="chip${c===cur?' on':''}" data-c="${c}" aria-pressed="${c===cur}">${c}<span>${c==='All'?EX.length:EX.filter(e=>e.cat===c).length}</span></button>`).join('');
 function renderGrid(){grid.innerHTML=EX.filter(e=>cur==='All'||e.cat===cur).map(e=>`<button class="eq" data-id="${e.id}">
-  <svg viewBox="40 20 330 260" aria-hidden="true">${frameSVG(e,e.cyc?.15:.45,0)}</svg>
+  <span class="eqv"><span class="eqbg" style="background-image:url(${e.photo})"></span><svg viewBox="40 20 330 260" aria-hidden="true">${frameSVG(e,e.cyc?.15:.45,0)}</svg></span>
   <span class="eqc">${e.cat}</span><b>${e.name}</b><small>${e.muscles.slice(0,3).join(' · ')}</small><em>Watch how →</em></button>`).join('');}
 renderGrid();
 chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;cur=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});renderGrid();});
@@ -267,7 +269,7 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(!paused)
   document.getElementById('eqBar').style.width=(p*100).toFixed(1)+'%';
   raf=requestAnimationFrame(loop);}
 function fill(e){me=e;const $=id=>document.getElementById(id);
-  $('eqCat').textContent=e.cat+' · '+e.level;$('eqName').textContent=e.name;$('eqAka').textContent='Also called: '+e.aka;
+  $('eqCat').textContent=e.cat+' · '+e.level;$('eqPh').style.backgroundImage=`url(${e.photo})`;$('eqName').textContent=e.name;$('eqAka').textContent='Also called: '+e.aka;
   $('eqMus').innerHTML=e.muscles.map(m=>`<span>${m}</span>`).join('');
   $('eqHow').innerHTML=e.how.map(s=>`<li>${s}</li>`).join('');$('eqTips').innerHTML=e.tips.map(s=>`<li>${s}</li>`).join('');
   $('eqAvoid').innerHTML=e.avoid.map(s=>`<li>${s}</li>`).join('');$('eqSets').textContent=e.sets;

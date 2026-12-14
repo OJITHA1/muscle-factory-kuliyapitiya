@@ -68,7 +68,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .mq div{display:flex;gap:40px;padding:10px 20px;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <header class="hero" id="top">
-  <div class="hbg" aria-hidden="true"><img src="img/hero.jpg" alt="" onerror="this.remove()"></div>
+  <div class="hbg" aria-hidden="true"><img src="img/floor.jpg" alt="" onerror="this.remove()"></div>
   <div>
     <div class="kick rv">Muscle Factory · Kuliyapitiya</div>
     <h1 class="rv">Walk in raw.<span>Walk out built.</span></h1>
@@ -118,13 +118,13 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .eqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .eq{position:relative;text-align:left;background:var(--bg2);border:1px solid #ffffff10;border-radius:20px;padding:0 0 18px;color:var(--ink);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:4px;font:inherit;transition:transform .25s,border-color .25s}
 .eq:hover{transform:translateY(-4px);border-color:var(--red)}
-.eq svg{width:100%;aspect-ratio:330/260;background:radial-gradient(ellipse at 50% 75%,#ff41221c,transparent 70%),#18181c;display:block;margin-bottom:10px}
+.eqv{position:relative;display:block;aspect-ratio:330/260;overflow:hidden;margin-bottom:10px;background:#18181c}.eqbg{position:absolute;inset:-6%;background:center/cover;filter:blur(1.5px) brightness(.32) saturate(.8);transition:transform .6s,filter .4s}.eq:hover .eqbg{transform:scale(1.06);filter:blur(0) brightness(.45)}.eq svg{position:relative;width:100%;height:100%;display:block}
 .eq b,.eq small,.eq em{padding:0 16px}.eq b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.1}.eq small{color:var(--mute);font-size:14px}.eq em{font-style:normal;color:var(--red);font-weight:700;font-size:14px;margin-top:6px}
 .eqc{position:absolute;top:12px;left:12px;background:#000b;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .modal{position:fixed;inset:0;z-index:90;background:#07070ae8;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
 .mbox{position:relative;width:min(1100px,100%);max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;background:#17171b;border-radius:24px;display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #ffffff14}
 .mdemo{background:radial-gradient(ellipse at 50% 75%,#ff412226,transparent 65%),#111114;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:center}
-.mdemo svg{width:100%;aspect-ratio:330/260}
+.mdemo svg{width:100%;aspect-ratio:330/260}.mph{aspect-ratio:16/7;border-radius:14px;background:#222 center/cover;animation:kb 18s ease-in-out infinite alternate;box-shadow:inset 0 -40px 40px -20px #111114}
 .prog{height:4px;background:#ffffff14;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);width:0}
 .mctl{display:flex;gap:8px;flex-wrap:wrap}.mctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff26;background:none;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}.mctl button:hover{border-color:var(--red)}
 .minfo{padding:30px 28px}.minfo h3{font-size:clamp(30px,4vw,44px)}.minfo .note{margin:6px 0 12px}
@@ -145,7 +145,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </div></section>
 <div class="modal" id="eqModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqName" data-lenis-prevent><div class="mbox" data-lenis-prevent>
   <button class="mx" aria-label="Close">✕</button>
-  <div class="mdemo"><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div><p class="note" style="margin:0">Red dashed line: the path your hands or feet should follow. White dot: where you hold or push.</p>
+  <div class="mdemo"><div class="mph" id="eqPh" role="img" aria-label="Photo of the training area"></div><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div><p class="note" style="margin:0">Red dashed line: the path your hands or feet should follow. White dot: where you hold or push.</p>
     <div class="mctl"><button id="eqPrev">← Previous</button><button id="eqPlay">Pause</button><button id="eqSlow" aria-pressed="false">Slow-mo</button><button id="eqNext">Next →</button></div></div>
   <div class="minfo"><span class="kick" id="eqCat"></span><h3 id="eqName"></h3><p class="note" id="eqAka"></p><div class="mus2" id="eqMus"></div>
     <h4>How to use it</h4><ol id="eqHow"></ol>
@@ -154,7 +154,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </div></div>
 
 <style>
-.quote{background:var(--red);text-align:center}.quote h2{font-size:clamp(44px,8vw,110px);line-height:.95}.quote p{font-weight:600;margin:16px 0 0}
+.quote{position:relative;text-align:center;background:linear-gradient(90deg,#141416e6,#ff412299 50%,#141416e6),url(img/hero.jpg) center 40%/cover;background-attachment:scroll;padding-block:clamp(80px,12vw,170px)!important}.quote h2{font-size:clamp(44px,8vw,110px);line-height:.95}.quote p{font-weight:600;margin:16px 0 0}
 </style>
 <section class="band quote"><h2 class="rv">Great for your body.<br>Great for your mind.</h2><p class="rv">The Muscle Factory way</p></section>
 
@@ -235,7 +235,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 <section class="band" id="gallery"><div class="wrap">
   <h2 class="rv">Inside the factory</h2>
   <div class="gal" id="gal"></div>
-  <div class="up"><span class="note">Images are illustrative. Real photos of the Muscle Factory floor coming soon.</span></div>
+  <div class="up"><span class="note">Photos: Unsplash (illustrative). Real photos of the Muscle Factory floor coming soon.</span></div>
 </div></section>
 
 
@@ -294,7 +294,7 @@ footer .logo{color:var(--ink)}
 <script>
 {
 // For the live site, put real photo paths here, e.g. ['img/floor.jpg','img/dumbbells.jpg']
-const PHOTOS = ['img/machines.jpg','img/weights.jpg','img/grip.jpg','img/hero.jpg'];
+const PHOTOS = ['img/machines.jpg','img/weights.jpg','img/floor.jpg','img/deadlift.jpg'];
 
 
 const stations = [
@@ -304,10 +304,10 @@ const stations = [
   ['pose','Bodybuilding & posing','Stage-ready practice: posing routines, peaking and confidence for competitions and photo shoots.'],
   ['seed','First-timers','New to the gym? Start slow, learn the machines and build a routine without feeling lost.']
 ];
-const SP=[['img/hero.jpg','70% 50%'],['img/weights.jpg','50% 60%'],['img/grip.jpg','50% 50%'],['img/machines.jpg','30% 50%'],['img/machines.jpg','80% 60%']];
+const SP=[['img/grip.jpg','40% 50%'],['img/weights.jpg','40% 50%'],['img/cardio.jpg','30% 50%'],['img/hero.jpg','50% 40%'],['img/machines.jpg','50% 50%']];
 document.getElementById('track').innerHTML = stations.map((s,i)=>`<article class="st"><div class="sp" style="background-image:url(${SP[i][0]}),url(img/concrete.jpg);background-position:${SP[i][1]}"></div><span class="n">${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
 
-const tiles = [['','Strength machines'],['','Free weights'],['','Heavy pulls'],['','Squat racks']];
+const tiles = [['','Strength floor'],['','Free weights'],['','Machine zone'],['','Lifting platform']];
 const gal = document.getElementById('gal');
 function renderGal(srcs){gal.innerHTML = tiles.map((t,i)=>`<figure class="rv">${srcs[i]?`<img alt="" loading="lazy">`:''}<figcaption>${t[1]}</figcaption></figure>`).join('');
   gal.querySelectorAll('img').forEach((im,i)=>{im.onerror=()=>im.remove();im.src=srcs[i];im.alt=tiles[i][1]});}
