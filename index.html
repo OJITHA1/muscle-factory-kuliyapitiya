@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muscle Factory Kuliyapitiya</title>
+<link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,13 +34,14 @@ h2{font-size:clamp(34px,5vw,52px)}a{color:inherit}.band{padding:clamp(48px,7vw,1
 nav{position:fixed;top:10px;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);transition:background .3s}
 nav.solid{background:#141416e6;backdrop-filter:blur(10px)}
 .logo{display:flex;align-items:center;gap:10px;font-family:Anton;font-size:22px;text-decoration:none;margin-right:auto}
+.logo img{display:block}.logo .wm{height:24px;width:auto}footer .logo .wm{height:30px}@media(max-width:400px){.logo .wm{height:18px}}
 .logo i{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--red);font-style:normal;font-size:18px}
 nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opacity:.85}nav .lk a:hover{opacity:1;color:var(--hz)}
 .mbtn{display:none;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff2a;background:none;color:#fff;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
 @media(max-width:820px){nav .lk{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#141416f7;padding:8px max(5vw,16px) 18px;gap:0;border-bottom:2px solid var(--red)}nav.open .lk{display:flex}nav .lk a{padding:12px 0;font-size:18px}.mbtn{display:inline-flex}nav.open{background:#141416f7}}
 </style>
 <div id="meter" aria-hidden="true"><div class="fill"></div><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#26272c" stroke="#555" stroke-width="2"/><circle cx="14" cy="14" r="4" fill="#141416"/><path d="M14 3v5M14 20v5M3 14h5M20 14h5" stroke="#555" stroke-width="2"/></svg></div>
-<nav id="nav"><a class="logo" href="#top"><i>MF</i>Muscle Factory</a>
+<nav id="nav"><a class="logo" href="#top"><img src="img/icon.png" alt="" width="42" height="42"><img src="img/wordmark.png" alt="Muscle Factory" class="wm"></a>
 <div class="lk"><a href="#line">Training</a><a href="#machines">Machines</a><a href="#plan">My plan</a><a href="#coach">Coach</a><a href="#join">Membership</a><a href="#visit">Visit</a></div>
 <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn p" href="https://wa.me/94712029308">Join now</a></nav>
 
@@ -338,7 +340,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 footer{border-top:6px solid var(--red);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--mute)}
 footer .logo{color:var(--ink)}
 </style>
-<footer><a class="logo" href="#top"><i>MF</i>Muscle Factory Kuliyapitiya</a><span>© 2026 Muscle Factory · Built strong in Kuliyapitiya</span></footer>
+<footer><a class="logo" href="#top"><img src="img/icon.png" alt="" width="56" height="56"><img src="img/wordmark.png" alt="Muscle Factory Kuliyapitiya" class="wm"></a><span>© 2026 Muscle Factory · Built strong in Kuliyapitiya</span></footer>
 
 <script src="js/guide.js"></script>
 <script src="js/plan.js"></script>
