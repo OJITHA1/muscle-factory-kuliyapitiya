@@ -215,12 +215,25 @@ const EX=[
 EX.forEach(e=>{e.find=e.find||null;});
 window.MF_EX=EX;
 
+// contact point that the path follows: hands by default, feet for leg machines
+const CP={legpress:'A',legext:'A',legcurl:'A',legraise:'A',tread:null,bike:null};
+const qAt=(e,p)=>{let q=e.cyc?e.pose(p):mix(e.A,e.B,p);if(e.pre)q=e.pre(Object.assign({},q));return q;};
+const cpOf=(e,P,q)=>{const c=e.id in CP?CP[e.id]:'W';if(!c)return null;if(e.id==='squat')return q._bar;return P[c];};
+const TRACE={};
+function trace(e){if(TRACE[e.id]!==undefined)return TRACE[e.id];const pts=[];
+  for(let i=0;i<=28;i++){const q=qAt(e,i/28),P=solve(q),c=cpOf(e,P,q);if(!c){TRACE[e.id]=null;return null;}pts.push(c);}
+  const d=pts.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1])).join('');
+  const a=pts[pts.length-1],b=pts[pts.length-3],an=Math.atan2(a[1]-b[1],a[0]-b[0]),ah=(t)=>[a[0]+Math.cos(an+t)*7,a[1]+Math.sin(an+t)*7];
+  const s=`<path d="${d}" fill="none" stroke="#ff4122" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/><path d="M${f1(ah(2.6)[0])} ${f1(ah(2.6)[1])}L${f1(a[0])} ${f1(a[1])}L${f1(ah(-2.6)[0])} ${f1(ah(-2.6)[1])}" fill="none" stroke="#ff4122" stroke-width="2.2" stroke-linecap="round"/>`
+    +`<circle cx="${f1(pts[0][0])}" cy="${f1(pts[0][1])}" r="3.5" fill="#ff4122" opacity=".75"/>`;
+  return TRACE[e.id]=s;}
 function frameSVG(e,p,time){let q,k;
   if(e.cyc){q=e.pose(p);k=.5+.5*Math.sin(p*2*Math.PI);}else{k=tempo(p);q=mix(e.A,e.B,k);}
-  if(q.t!=null)q.t+=Math.sin((time||0)*2.3)*.6;
   if(e.pre)q=e.pre(Object.assign({},q));
-  const P=solve(q),g=(.06+.3*k).toFixed(2);
-  return `<rect x="40" y="${FLOOR}" width="330" height="40" fill="url(#gFloor)"/><line x1="40" y1="${FLOOR+1}" x2="370" y2="${FLOOR+1}" stroke="#34363e" stroke-width="1.5"/>`+(e.eq?e.eq(P,q,time||0):'')+body(P,e.hl||[],g)+(e.fr?e.fr(P,q):'');}
+  const P=solve(q),c=cpOf(e,P,q),tr=trace(e);
+  const dot=c?`<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(9+3*Math.sin((time||0)*6))}" fill="#ff4122" opacity=".22"/><circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="4.5" fill="#fff" stroke="#ff4122" stroke-width="2.5"/>`:'';
+  return `<rect x="40" y="${FLOOR}" width="330" height="40" fill="url(#gFloor)"/><line x1="40" y1="${FLOOR+1}" x2="370" y2="${FLOOR+1}" stroke="#34363e" stroke-width="1.5"/>`
+    +`<ellipse cx="205" cy="${FLOOR+3}" rx="150" ry="6" fill="#000" opacity=".45" filter="url(#gBlur)"/>`+(e.eq?e.eq(P,q,time||0):'')+(e.fr?e.fr(P,q):'')+(tr||'')+dot;}
 if(!document.getElementById('mfDefs'))document.body.insertAdjacentHTML('afterbegin',`<svg id="mfDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gSk" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ecb688"/><stop offset=".5" stop-color="#c98b5c"/><stop offset="1" stop-color="#83502f"/></radialGradient>
 <radialGradient id="gSk2" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#b47a50"/><stop offset=".6" stop-color="#8e5b37"/><stop offset="1" stop-color="#5a341d"/></radialGradient>

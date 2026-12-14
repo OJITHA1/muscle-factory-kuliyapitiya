@@ -46,92 +46,37 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 <button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false">☰</button><a class="btn p" href="https://wa.me/94712029308">Join now</a></nav>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:4vw;padding:120px max(5vw,16px) 70px;background:radial-gradient(ellipse at 75% 60%,#ff41222e,transparent 60%),linear-gradient(180deg,#0f0f11,var(--bg))}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:120px max(5vw,16px) 70px;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2;background:#0d0d0f url(img/concrete.jpg) center/cover;overflow:hidden}
+.hbg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0d0ff2 0%,#0d0d0fc4 40%,#0d0d0f55 72%,#0d0d0f99 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
 .hero .kick{font-weight:700;color:var(--hz);font-size:18px}
-.hero h1{font-size:clamp(64px,11vw,168px);line-height:.88;margin:10px 0 18px}.hero h1 span{display:block;color:var(--red)}
-.hero p{max-width:30em;color:var(--mute);font-size:19px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.scene{width:100%;aspect-ratio:1/1;max-height:76svh}
-.gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}.gear.r{animation-direction:reverse;animation-duration:9s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.drop{animation:drip 2.2s ease-in infinite}@keyframes drip{0%,40%{opacity:0;transform:translateY(0)}60%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
-.spark{animation:spk 1.6s ease-out infinite}@keyframes spk{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
-.blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.lift{display:grid;gap:14px}.stage{position:relative;width:min(100%,76svh);margin:0 auto}
-.hlinks{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff14;border-radius:16px;overflow:hidden}.hlinks a{display:grid;gap:2px;padding:14px 16px;background:#141416;text-decoration:none;height:100%}.hlinks b{font-family:Anton;font-weight:400;font-size:22px}.hlinks span{font-size:14px;color:var(--mute);line-height:1.35}.hlinks a:hover b{color:var(--red)}
+.hero h1{font-size:clamp(54px,8.4vw,128px);line-height:.9;margin:12px 0 20px}.hero h1 span{display:block;color:var(--red)}
+.hero p{max-width:30em;color:#cfccc6;font-size:19px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hlogo{position:relative;justify-self:center;width:min(100%,520px)}
+.hlogo>img{width:100%;display:block;filter:drop-shadow(0 24px 40px #000)}
+.hlogo::before{content:"";position:absolute;inset:8% 4% 22%;background:radial-gradient(closest-side,#ff41225c,transparent);filter:blur(28px);z-index:-1;animation:pulse 4.5s ease-in-out infinite}@keyframes pulse{50%{opacity:.45;transform:scale(.9)}}
+.shine{position:absolute;inset:0;-webkit-mask:url(img/logo.png) center/100% 100% no-repeat;mask:url(img/logo.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,#ffffffd9 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:200% 0;animation:sh 6s ease-in-out infinite 1.4s;pointer-events:none}
+@keyframes sh{0%{background-position:200% 0}40%,100%{background-position:-120% 0}}
+#embers{position:absolute;left:-15%;top:-10%;width:130%;height:120%;pointer-events:none;z-index:-1}
+.hlinks{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#ffffff14;border-radius:16px;overflow:hidden;backdrop-filter:blur(6px)}.hlinks a{display:grid;gap:2px;padding:14px 16px;background:#141416d9;text-decoration:none;height:100%}.hlinks b{font-family:Anton;font-weight:400;font-size:22px}.hlinks span{font-size:14px;color:var(--mute);line-height:1.35}.hlinks a:hover b{color:var(--red)}
 @media(max-width:560px){.hlinks{grid-template-columns:1fr}}
-.grit,.d2,.brow2{display:none}.strain .grit,.strain .d2,.strain .brow2{display:inline}.strain .smile,.strain .brow1{display:none}.d2{animation-delay:.9s}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:100px}.stage{width:min(100%,60svh)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:96px}.hlogo{width:min(78%,340px);order:-1}}
 .hz{background:repeating-linear-gradient(-45deg,var(--hz) 0 22px,#141416 22px 44px);padding:6px 0}
 .mq{display:flex;overflow:hidden;background:var(--red);font-family:Anton;font-size:clamp(22px,3vw,34px);white-space:nowrap}
 .mq div{display:flex;gap:40px;padding:10px 20px;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <header class="hero" id="top">
+  <div class="hbg" aria-hidden="true"><img src="img/hero.jpg" alt="" onerror="this.remove()"></div>
   <div>
-    <div class="kick rv">Kuliyapitiya's serious gym</div>
-    <h1 class="rv">Muscle<span>Factory</span></h1>
-    <p class="rv">Machines, free weights and coaches who know your name — plus a training plan built around your body. Walk in raw. Walk out built.</p>
+    <div class="kick rv">Muscle Factory · Kuliyapitiya</div>
+    <h1 class="rv">Walk in raw.<span>Walk out built.</span></h1>
+    <p class="rv">Kuliyapitiya's serious gym — a full floor of machines and free weights, coaches who know your name, and a training plan built around your body.</p>
     <div class="cta rv"><a class="btn p" href="#plan">Build my free plan</a><a class="btn" href="#machines">Machine guide</a></div>
     <ul class="hlinks rv"><li><a href="#machines"><b>17 machines</b><span>animated how-to guides</span></a></li><li><a href="#plan"><b>4 steps</b><span>to your weekly training plan</span></a></li><li><a href="https://wa.me/94712029308"><b>071 202 9308</b><span>call or WhatsApp the gym</span></a></li></ul>
   </div>
-  <div class="lift">
-  <div class="stage">
-  <svg class="scene" id="scene" viewBox="0 0 500 500" role="img" aria-label="Cartoon lifter pressing a barbell inside a glowing factory">
-    <defs><radialGradient id="glow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff4122" stop-opacity="0"/></radialGradient>
-    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34353c"/><stop offset="1" stop-color="#1a1a1e"/></linearGradient>
-    <linearGradient id="skC" x1="0" x2="1"><stop offset="0" stop-color="#7a4627"/><stop offset=".25" stop-color="#b87a4e"/><stop offset=".52" stop-color="#dfa577"/><stop offset=".78" stop-color="#b87a4e"/><stop offset="1" stop-color="#7a4627"/></linearGradient>
-    <radialGradient id="skT" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#e6ad7e"/><stop offset=".55" stop-color="#c3855a"/><stop offset="1" stop-color="#83502d"/></radialGradient>
-    <radialGradient id="pec" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="#f0bb8c"/><stop offset="1" stop-color="#b47649"/></radialGradient>
-    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-    <g id="g"><circle r="40" fill="none" stroke="#3a3b42" stroke-width="16" stroke-dasharray="10 9"/><circle r="30" fill="#2a2b31"/><circle r="9" fill="#141416"/></g></defs>
-    <rect x="30" y="60" width="440" height="380" rx="24" fill="#1b1b1f"/>
-    <path d="M30 150l80-50v50l80-50v50l80-50v50l80-50v50l120-60v-30H30z" fill="#232328"/>
-    <rect x="90" y="40" width="34" height="80" fill="#26272c"/><rect x="380" y="20" width="34" height="100" fill="#26272c"/>
-    <circle class="smoke" cx="107" cy="28" r="14" fill="#ffffff14"/><circle class="smoke" cx="397" cy="8" r="18" fill="#ffffff10"/>
-    <use href="#g" class="gear" x="0" y="0" transform="translate(90 210)"/><use href="#g" class="gear r" transform="translate(415 230) scale(.7)"/>
-    <ellipse cx="250" cy="330" rx="200" ry="150" fill="url(#glow)"/>
-    <rect x="30" y="400" width="440" height="40" fill="url(#fl)"/><rect x="30" y="398" width="440" height="6" fill="#ffcd1c"/>
-    <ellipse id="shadow" cx="250" cy="401" rx="70" ry="7" fill="#000" opacity=".65" filter="url(#blur)"/>
-    <g id="rig" stroke-linejoin="round">
-      <g fill="url(#skC)"><path id="thL"/><path id="thR"/><path id="snL"/><path id="snR"/></g>
-      <path id="legDef" fill="none" stroke="#6e3d20" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-      <g id="shoeL"><path d="M-20 -13H12Q19 -12 19 -5V0H-22Q-24 -7 -20 -13Z" fill="#f3f1ec" stroke="#9a9da4"/><rect x="-22" y="-3" width="41" height="4" rx="2" fill="#ff4122"/><path d="M-12 -9h12" stroke="#c9ccd2" stroke-width="1.5"/></g>
-      <g id="shoeR"><g transform="scale(-1 1)"><path d="M-20 -13H12Q19 -12 19 -5V0H-22Q-24 -7 -20 -13Z" fill="#f3f1ec" stroke="#9a9da4"/><rect x="-22" y="-3" width="41" height="4" rx="2" fill="#ff4122"/><path d="M-12 -9h12" stroke="#c9ccd2" stroke-width="1.5"/></g></g>
-      <g id="up">
-        <path d="M243 170h14l2 20h-18z" fill="url(#skC)"/>
-        <path id="traps" fill="url(#skT)" stroke="#6e3d20" stroke-width="1"/>
-        <path id="torso" fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"/>
-        <path id="pecL" fill="url(#pec)"/><path id="pecR" fill="url(#pec)"/>
-        <path id="abs" fill="url(#pec)" stroke="#6e3d20" stroke-width="1.2"/>
-        <path id="defn" fill="none" stroke="#6e3d20" stroke-width="1.6" stroke-linecap="round"/>
-        <g id="head">
-          <ellipse cx="235.5" cy="164" rx="3" ry="5" fill="#b97c50"/><ellipse cx="264.5" cy="164" rx="3" ry="5" fill="#b97c50"/>
-          <path d="M236 154C236 139 264 139 264 154V166C264 178 257 184 250 184S236 178 236 166Z" fill="url(#skT)" stroke="#6e3d20" stroke-width="1"/>
-          <ellipse cx="244" cy="146" rx="6" ry="3" fill="#fff" opacity=".22" transform="rotate(-20 244 146)"/>
-          <path d="M236 150C235 175 240 195 250 196C260 195 265 175 264 150L261.5 151C261 160 259 166 256.5 168C253 166.5 247 166.5 243.5 168C241 166 239 160 238.5 151Z" fill="#231a15"/>
-          <path d="M243 171C246 168.5 254 168.5 257 171C258 173 255 172.5 250 172.5S242 173 243 171Z" fill="#2e231c"/>
-          <path d="M238 156q1 12 6 20M262 156q-1 12-6 20M246 186l1 5M254 186l-1 5M250 188v5" stroke="#3a2d25" stroke-width="1" fill="none" stroke-linecap="round"/>
-          <path class="brow1" d="M240 155.5l7 .5M260 155.5l-7 .5" stroke="#1c1512" stroke-width="2" stroke-linecap="round"/>
-          <path class="brow2" d="M240 154l7 3M260 154l-7 3" stroke="#1c1512" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse class="blink" cx="243.5" cy="161" rx="2.2" ry="1.7" fill="#1c1512"/><ellipse class="blink" cx="256.5" cy="161" rx="2.2" ry="1.7" fill="#1c1512"/>
-          <path d="M250 162l-2 7 3 1" stroke="#8a5230" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-          <path class="smile" d="M245.5 176q4.5 2 9 0" stroke="#c07a5e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <g class="grit"><rect x="244.5" y="173.5" width="11" height="4.5" rx="1.5" fill="#fff" stroke="#6e3d20" stroke-width="1.2"/><path d="M244.5 175.7h11" stroke="#bbb" stroke-width=".8"/></g>
-          <path class="drop" d="M259 145q3 5 0 8q-3-3 0-8z" fill="#8fd3ff"/><path class="drop d2" d="M241 147q3 5 0 8q-3-3 0-8z" fill="#8fd3ff"/>
-        </g>
-      </g>
-      <g id="shortsG"><path id="shorts" fill="#e8371b"/><path id="sFold" fill="none" stroke="#a5180a" stroke-width="1.4" stroke-linecap="round"/><path id="band" fill="#141416"/></g>
-      <g fill="url(#skC)"><path id="uaL"/><path id="uaR"/><path id="faL"/><path id="faR"/></g>
-      <g fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"><ellipse id="dlL"/><ellipse id="dlR"/></g>
-      <path id="armDef" fill="none" stroke="#6e3d20" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-      <g id="bar"><path id="barP" stroke="#c9ccd3" stroke-width="6" stroke-linecap="round" fill="none"/><path id="barH" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
-        <g id="sideL"><rect id="cL" x="155" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><g id="pL"></g></g>
-        <g id="sideR"><rect id="cR" x="337" y="138" width="8" height="26" rx="2" fill="#8a8d95"/><g id="pR"></g></g></g>
-      <g fill="url(#skT)" stroke="#6e3d20" stroke-width="1.1"><ellipse id="fsL"/><ellipse id="fsR"/></g>
-    </g>
-    <g fill="#ffcd1c"><circle class="spark" cx="140" cy="398" r="3" style="--x:-30px;--y:-40px"/><circle class="spark" cx="360" cy="398" r="3" style="--x:30px;--y:-46px;animation-delay:.5s"/><circle class="spark" cx="300" cy="398" r="2.5" style="--x:18px;--y:-30px;animation-delay:1s"/><circle class="spark" cx="190" cy="398" r="2.5" style="--x:-16px;--y:-34px;animation-delay:1.2s"/></g>
-  </svg>
-  </div>
-  </div>
+  <div class="hlogo"><canvas id="embers" aria-hidden="true"></canvas><img src="img/logo.png" alt="Muscle Factory logo" width="682" height="597"><span class="shine" aria-hidden="true"></span></div>
 </header>
 <div class="hz"><div class="mq" aria-hidden="true"><div>LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦ LIFT HEAVY ✦ SWEAT HONEST ✦ BUILT IN KULIYAPITIYA ✦ STRONG BODY ✦ STRONG MIND ✦</div></div></div>
 
@@ -154,7 +99,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .track{display:flex;gap:22px;padding:0 max(5vw,16px) 10px;overflow-x:auto;scroll-snap-type:x mandatory}
 .st{flex:0 0 min(78vw,380px);scroll-snap-align:start;background:var(--bg2);border-radius:24px;padding:26px;position:relative;border:1px solid #ffffff12}
 .st .n{position:absolute;right:22px;top:16px;font-family:Anton;font-size:72px;color:#ffffff0d}
-.st svg{width:96px;height:96px;margin-bottom:14px}.st h3{font-size:30px;margin-bottom:8px}.st p{color:var(--mute);margin:0}
+.sp{height:190px;border-radius:16px;margin:-8px -8px 18px;background:#232329 center/cover;position:relative;overflow:hidden}.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d1d21,transparent 60%)}.st h3{font-size:30px;margin-bottom:8px}.st p{color:var(--mute);margin:0}
 .pinned .track{overflow:visible;scroll-snap-type:none;width:max-content}
 .navs{display:flex;gap:10px;margin-top:16px}.navs button{width:48px;height:48px;border-radius:50%;border:2px solid #fff3;background:none;color:#fff;font-size:20px;cursor:pointer}
 .pinned .navs{display:none}
@@ -194,13 +139,13 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </style>
 <section class="band" id="machines"><div class="wrap">
   <div class="shead"><div><span class="kick">Machine guide</span><h2 class="rv">Know every machine before you touch it.</h2></div>
-  <p>Tap a machine to watch an animated demo, see which muscles it works and learn how to use it safely. Working muscles glow yellow.</p></div>
+  <p>Tap a machine to watch it move, see the exact path your hands or feet should follow, which muscles it works and how to use it safely.</p></div>
   <div class="chips" id="eqChips" role="toolbar" aria-label="Filter machines by body part"></div>
   <div class="eqgrid" id="eqGrid"></div>
 </div></section>
 <div class="modal" id="eqModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqName" data-lenis-prevent><div class="mbox" data-lenis-prevent>
   <button class="mx" aria-label="Close">✕</button>
-  <div class="mdemo"><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div>
+  <div class="mdemo"><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div><p class="note" style="margin:0">Red dashed line: the path your hands or feet should follow. White dot: where you hold or push.</p>
     <div class="mctl"><button id="eqPrev">← Previous</button><button id="eqPlay">Pause</button><button id="eqSlow" aria-pressed="false">Slow-mo</button><button id="eqNext">Next →</button></div></div>
   <div class="minfo"><span class="kick" id="eqCat"></span><h3 id="eqName"></h3><p class="note" id="eqAka"></p><div class="mus2" id="eqMus"></div>
     <h4>How to use it</h4><ol id="eqHow"></ol>
@@ -280,18 +225,17 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 
 <style>
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:30px}
-.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative;background:var(--bg2);display:grid;place-items:center}
-.gal figure:nth-child(1){grid-row:span 2}.gal figure:nth-child(5){grid-column:span 2}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;position:relative;background:#18181c url(img/concrete.jpg) center/cover;display:grid;place-items:center}
+.gal figure:nth-child(1){grid-row:span 2}.gal figure:nth-child(4){grid-column:span 2}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal figure:hover img{transform:scale(1.06)}
 .gal svg{width:44%;max-width:150px}.gal figcaption{position:absolute;left:14px;bottom:12px;font-weight:700;background:#000a;padding:4px 12px;border-radius:999px;font-size:14px}
 .up{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.up label{cursor:pointer}
-@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure:nth-child(5){grid-column:span 2}}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure:nth-child(4){grid-column:span 2}}
 </style>
 <section class="band" id="gallery"><div class="wrap">
   <h2 class="rv">Inside the factory</h2>
   <div class="gal" id="gal"></div>
-  <div class="up"><label class="btn" for="pics">Add gym photos</label><input id="pics" type="file" accept="image/*" multiple hidden>
-  <span class="note">Drop in real photos of the floor to preview them here. For the live site, list image paths in the PHOTOS array in the script.</span></div>
+  <div class="up"><span class="note">Images are illustrative. Real photos of the Muscle Factory floor coming soon.</span></div>
 </div></section>
 
 
@@ -300,12 +244,12 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .plan{background:var(--bg2);border-radius:22px;padding:26px;border:1px solid #ffffff14;display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
 .plan:hover{transform:translateY(-6px);border-color:var(--red)}.plan.hot{background:linear-gradient(160deg,#ff4122,#a5180a);border:0}
 .plan h3{font-size:28px}.plan ul{margin:0;padding-left:18px;color:var(--mute)}.plan.hot ul{color:#fff}.plan .btn{margin-top:auto;justify-content:center}.plan.hot .btn{background:#fff;color:#a5180a;border-color:#fff}
-.kb{width:90px;animation:hop 1.4s ease-in-out infinite}@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(-4deg)}}
+.kb{width:90px;height:90px;filter:drop-shadow(0 8px 20px #ff412266)}
 @media(max-width:980px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:560px){.plans{grid-template-columns:1fr}}
 </style>
 <section class="band" id="join" style="background:linear-gradient(180deg,var(--bg),#101012)"><div class="wrap">
   <div style="display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap">
-    <svg class="kb" viewBox="0 0 100 110" aria-hidden="true"><path d="M30 34a20 20 0 0 1 40 0" stroke="#3b3c44" stroke-width="12" fill="none"/><circle cx="50" cy="68" r="38" fill="#2b2c33" stroke="#ff4122" stroke-width="4"/><ellipse class="blink" cx="38" cy="64" rx="5" ry="7" fill="#fff"/><ellipse class="blink" cx="62" cy="64" rx="5" ry="7" fill="#fff"/><circle cx="39" cy="66" r="2.5" fill="#141416"/><circle cx="63" cy="66" r="2.5" fill="#141416"/><path d="M42 82q8 7 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="50" y="102" text-anchor="middle" font-family="Anton" font-size="12" fill="#ff4122">16KG</text></svg>
+    <img class="kb" src="img/icon.png" alt="" width="90" height="90">
     <div><h2 class="rv">Clock in. Pick your shift.</h2><p class="note" style="margin:6px 0 0">Sample plans — edit to match the gym's real packages. Call or WhatsApp for today's prices.</p></div>
   </div>
   <div class="plans" id="plans"></div>
@@ -350,16 +294,8 @@ footer .logo{color:var(--ink)}
 <script>
 {
 // For the live site, put real photo paths here, e.g. ['img/floor.jpg','img/dumbbells.jpg']
-const PHOTOS = [];
+const PHOTOS = ['img/machines.jpg','img/weights.jpg','img/grip.jpg','img/hero.jpg'];
 
-const ic = {
-  db:'<svg viewBox="0 0 100 100"><rect x="8" y="30" width="14" height="40" rx="4" fill="#ff4122"/><rect x="22" y="38" width="10" height="24" rx="3" fill="#cfd2d8"/><rect x="32" y="46" width="36" height="8" rx="4" fill="#cfd2d8"/><rect x="68" y="38" width="10" height="24" rx="3" fill="#cfd2d8"/><rect x="78" y="30" width="14" height="40" rx="4" fill="#ff4122"/></svg>',
-  bar:'<svg viewBox="0 0 100 100"><rect x="4" y="47" width="92" height="6" rx="3" fill="#cfd2d8"/><rect x="14" y="24" width="12" height="52" rx="3" fill="#ff4122"/><rect x="74" y="24" width="12" height="52" rx="3" fill="#ff4122"/><rect x="27" y="32" width="7" height="36" rx="2" fill="#ffcd1c"/><rect x="66" y="32" width="7" height="36" rx="2" fill="#ffcd1c"/></svg>',
-  fire:'<svg viewBox="0 0 100 100"><path d="M50 8c6 20 26 28 26 52a26 26 0 0 1-52 0c0-14 8-20 12-30 4 10 8 12 12 12C50 32 44 22 50 8z" fill="#ff4122"/><path d="M50 52c4 8 12 12 12 22a12 12 0 0 1-24 0c0-8 8-12 12-22z" fill="#ffcd1c"/></svg>',
-  pose:'<svg viewBox="0 0 100 100"><circle cx="50" cy="22" r="11" fill="#ffcd1c"/><path d="M30 44q20-10 40 0l-6 30H36z" fill="#ff4122"/><path d="M30 44q-14-2-16-18q8 0 12 8M70 44q14-2 16-18q-8 0-12 8" stroke="#ff4122" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M38 74l-4 20M62 74l4 20" stroke="#cfd2d8" stroke-width="8" stroke-linecap="round"/></svg>',
-  seed:'<svg viewBox="0 0 100 100"><path d="M50 90V50" stroke="#45c46b" stroke-width="7" stroke-linecap="round"/><path d="M50 56C30 56 22 40 22 28c18 0 28 10 28 28zM50 50c0-18 12-30 30-30 0 14-10 30-30 30z" fill="#45c46b"/><rect x="26" y="84" width="48" height="10" rx="5" fill="#ff4122"/></svg>',
-  run:'<svg viewBox="0 0 100 100"><rect x="10" y="66" width="80" height="12" rx="6" fill="#cfd2d8"/><path d="M78 66l6-40" stroke="#ff4122" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="20" r="8" fill="#ffcd1c"/><path d="M46 30l-6 18 12 8-4 10M40 48l-12 8M46 34l12 6" stroke="#ffcd1c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'
-};
 
 const stations = [
   ['bar','Strength','Squat, bench and deadlift with proper form. Add plates week by week and feel the numbers climb.'],
@@ -368,14 +304,15 @@ const stations = [
   ['pose','Bodybuilding & posing','Stage-ready practice: posing routines, peaking and confidence for competitions and photo shoots.'],
   ['seed','First-timers','New to the gym? Start slow, learn the machines and build a routine without feeling lost.']
 ];
-document.getElementById('track').innerHTML = stations.map((s,i)=>`<article class="st"><span class="n">${i+1}</span>${ic[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
+const SP=[['img/hero.jpg','70% 50%'],['img/weights.jpg','50% 60%'],['img/grip.jpg','50% 50%'],['img/machines.jpg','30% 50%'],['img/machines.jpg','80% 60%']];
+document.getElementById('track').innerHTML = stations.map((s,i)=>`<article class="st"><div class="sp" style="background-image:url(${SP[i][0]}),url(img/concrete.jpg);background-position:${SP[i][1]}"></div><span class="n">${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('');
 
-const tiles = [['bar','Free weights'],['db','Dumbbell rack'],['run','Cardio'],['pose','Posing practice'],['fire','Training floor'],['seed','Your first day']];
+const tiles = [['','Strength machines'],['','Free weights'],['','Heavy pulls'],['','Squat racks']];
 const gal = document.getElementById('gal');
-function renderGal(srcs){gal.innerHTML = tiles.map((t,i)=>`<figure class="rv">${srcs[i]?`<img alt="" loading="lazy">`:ic[t[0]]}<figcaption>${t[1]}</figcaption></figure>`).join('');
-  gal.querySelectorAll('img').forEach((im,i)=>{im.src=srcs[i];im.alt=tiles[i][1]});}
+function renderGal(srcs){gal.innerHTML = tiles.map((t,i)=>`<figure class="rv">${srcs[i]?`<img alt="" loading="lazy">`:''}<figcaption>${t[1]}</figcaption></figure>`).join('');
+  gal.querySelectorAll('img').forEach((im,i)=>{im.onerror=()=>im.remove();im.src=srcs[i];im.alt=tiles[i][1]});}
 renderGal(PHOTOS);
-document.getElementById('pics').addEventListener('change',e=>{const f=[...e.target.files].slice(0,6);renderGal(f.map(x=>URL.createObjectURL(x)));});
+
 
 const plans = [
   ['Day pass','Try the floor for a day',['Full gym access','Coach shows you around'],0],
@@ -387,81 +324,18 @@ document.getElementById('plans').innerHTML = plans.map(p=>`<div class="plan rv${
 
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// ---- Load-the-bar lifter ----
-const PL={20:{w:16,h:86,c:'#ff4122'},10:{w:13,h:70,c:'#ffcd1c'},5:{w:10,h:54,c:'#45c46b'},2.5:{w:8,h:40,c:'#7fd1ff'}};
-const CAP=86,BAR=20,MAXLOAD=160;
-let stack=[20,20,10];
-const scene=document.getElementById('scene'),pL=document.getElementById('pL'),pR=document.getElementById('pR'),stage=document.querySelector('.stage');
-function plateSvg(k,i,x){const p=PL[k];return `<g><rect x="${x}" y="${151-p.h/2}" width="${p.w}" height="${p.h}" rx="3" fill="${p.c}" stroke="#141416" stroke-width="1.5"/><rect x="${x+p.w/2-1}" y="${151-p.h/2+6}" width="2" height="${p.h-12}" fill="#0003"/></g>`;}
-function draw(fresh){let l=155,r=345,a='',b='';
-  stack.forEach((k,i)=>{const w=PL[k].w;l-=w+1;a+=plateSvg(k,i,l);b+=plateSvg(k,i,r);r+=w+1;});
-  pL.innerHTML=a;pR.innerHTML=b;grow();}
-let mT=.72;
-function grow(){}
-const $=id=>document.getElementById(id);
-draw(-1);
-// ---- Lifter rig: IK arms, push-press cycle, bar whip ----
-let mS=.72,mV=0,last=performance.now(),clock=0,tw=-9,prevP=0,running=true;
-const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
-function limb(ax,ay,bx,by,wa,wb,bo,bi){const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,mx=(ax+bx)/2,my=(ay+by)/2,wm=(wa+wb)/4,co=wm+2*bo,ci=wm+2*bi;
-  return `M${P(ax+nx*wa/2,ay+ny*wa/2)}Q${P(mx+nx*co,my+ny*co)} ${P(bx+nx*wb/2,by+ny*wb/2)}A${(wb/2).toFixed(1)} ${(wb/2).toFixed(1)} 0 0 0 ${P(bx-nx*wb/2,by-ny*wb/2)}Q${P(mx-nx*ci,my-ny*ci)} ${P(ax-nx*wa/2,ay-ny*wa/2)}A${(wa/2).toFixed(1)} ${(wa/2).toFixed(1)} 0 0 0 ${P(ax+nx*wa/2,ay+ny*wa/2)}Z`;}
-function ik(sx,sy,hx,hy,l1,l2,out,w){const dx=hx-sx,dy=hy-sy,d=Math.max(Math.abs(l1-l2)+1,Math.min(Math.hypot(dx,dy),l1+l2-.01)),a=Math.atan2(dy,dx),B=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d));
-  const e1=[sx+l1*Math.cos(a+B),sy+l1*Math.sin(a+B)],e2=[sx+l1*Math.cos(a-B),sy+l1*Math.sin(a-B)];return e1[0]*out+e1[1]*w>e2[0]*out+e2[1]*w?e1:e2;}
-const rr=(x,y,w,h,r)=>`M${P(x+r,y)}h${(w-2*r).toFixed(1)}a${r} ${r} 0 0 1 ${r} ${r}v${(h-2*r).toFixed(1)}a${r} ${r} 0 0 1 -${r} ${r}h-${(w-2*r).toFixed(1)}a${r} ${r} 0 0 1 -${r} -${r}v-${(h-2*r).toFixed(1)}a${r} ${r} 0 0 1 ${r} -${r}Z`;
-const A=(id,k,v)=>$(id).setAttribute(k,v);
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
-  if(calm)mS=mT;else{const ac=140*(mT-mS)-15*mV;mV+=ac*dt;mS+=mV*dt;}
-  const m=Math.max(0,Math.min(1.08,mS)),c=250,side=stack.reduce((a,k)=>a+ +k,0);
-  const T=2.6+1.8*mT,p=calm?.56:(clock%T)/T;if((prevP<.5&&p>=.5)||p<prevP)tw=clock;prevP=p;
-  let k=0,dip=0;
-  if(p<.14)dip=7*Math.sin(Math.PI*p/.14);
-  else if(p<.5){const q=(p-.14)/.36;k=1-Math.pow(1-q,2+mT);}
-  else if(p<.66)k=1;
-  else{const q=(p-.66)/.34;k=1-(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2);}
-  const trem=(!calm&&p>=.5&&p<.66)?mT*1.4*Math.sin(clock*70):0;
-  scene.classList.toggle('strain',mT>.2&&p>.1&&p<.7);
-  const S=42+22*m,W=21+7*m,sy=169+dip,g=S+12,l1=50+2*m,l2=46;
-  const reach=Math.sqrt(Math.max(0,((l1+l2)*.97)**2-21**2)),low=sy-16,top=sy-reach,by=low+(top-low)*k+trem;
-  // upper body
-  A('up','transform',`translate(0 ${(dip-28).toFixed(2)})`);
-  const br=1+.012*Math.sin(clock*2.2);
-  A('torso','d',`M${P(c-S,204)}C${P(c-S,192)} ${P(c-S*.45,186)} ${P(c,188)}C${P(c+S*.45,186)} ${P(c+S,192)} ${P(c+S,204)}C${P(c+S*.97,226)} ${P(c+W+8,244)} ${P(c+W,264)}L${P(c+W+2,290)}L${P(c-W-2,290)}L${P(c-W,264)}C${P(c-W-8,244)} ${P(c-S*.97,226)} ${P(c-S,204)}Z`);
-  A('traps','d',`M${P(c-8,174)}L${P(c+8,174)}C${P(c+12,186)} ${P(c+S*.5,187)} ${P(c+S*.72,196)}L${P(c-S*.72,196)}C${P(c-S*.5,187)} ${P(c-12,186)} ${P(c-8,174)}Z`);
-  const pec=sg=>`M${P(c+sg*1.5,198)}C${P(c+sg*S*.4,193*br)} ${P(c+sg*S*.8,197)} ${P(c+sg*S*.82,210)}C${P(c+sg*S*.72,227)} ${P(c+sg*S*.32,233)} ${P(c+sg*1.5,226)}Z`;
-  A('pecL','d',pec(-1));A('pecR','d',pec(1));
-  const aw=10+2*m;let ab='';[235,248,261].forEach(y=>{ab+=rr(c-1.5-aw,y,aw,11,4)+rr(c+1.5,y,aw,11,4)});A('abs','d',ab);
-  $('abs').style.opacity=(.35+.65*m).toFixed(2);$('defn').style.opacity=(.4+.5*m).toFixed(2);
-  let df=`M${c} 200V288`;[-1,1].forEach(sg=>{df+=`M${P(c+sg*S*.8,213)}C${P(c+sg*S*.6,230)} ${P(c+sg*S*.3,235)} ${P(c+sg*2,228)}M${P(c+sg*(W+3),244)}C${P(c+sg*(W-2),262)} ${P(c+sg*(W+2),276)} ${P(c+sg*(W-4),290)}M${P(c+sg*6,190)}Q${P(c+sg*S*.35,186)} ${P(c+sg*S*.7,193)}`;
-    for(let i=0;i<3;i++)df+=`M${P(c+sg*(S*.74-i*2),222+i*7)}l${(-sg*5).toFixed(1)} 3`;});
-  A('defn','d',df);
-  // legs
-  const st=26+9*m,hx=W*.55+5,kx=st*.82+dip*.6,ky=334+dip*.55,hy=272+dip;let ld='';
-  A('thL','d',limb(c-hx,hy,c-kx,ky,34+14*m,18+5*m,4+6*m,2));A('thR','d',limb(c+hx,hy,c+kx,ky,34+14*m,18+5*m,2,4+6*m));
-  A('snL','d',limb(c-kx,ky,c-st,392,18+5*m,10+3*m,6+6*m,2+m));A('snR','d',limb(c+kx,ky,c+st,392,18+5*m,10+3*m,2+m,6+6*m));
-  [-1,1].forEach(sg=>{const x=c+sg*kx;ld+=`M${P(x-5,ky-3)}Q${P(x,ky+3)} ${P(x+5,ky-3)}M${P(c+sg*(hx+6),300+dip)}Q${P(c+sg*(kx+4),316+dip*.8)} ${P(c+sg*(kx-1),ky-6)}`;});
-  { const wy=255+dip,ww=W+9,tw=t=>(34+14*m)+((18+5*m)-(34+14*m))*t;let pts={},fold='';
-    [-1,1].forEach(sg=>{const ax=c+sg*hx,bx=c+sg*kx,t=.42,qx=ax+(bx-ax)*t,qy=hy+(ky-hy)*t,dx=bx-ax,dy=ky-hy,l=Math.hypot(dx,dy),nx=-dy/l*-sg,ny=dx/l*-sg,h=tw(t)/2+(5+6*m)*.6+2.5;
-      pts[sg]={o:[qx+nx*h,qy+ny*h],i:[qx-nx*(h-1),qy-ny*(h-1)]};fold+=`M${P(qx+nx*h*.3,qy+ny*h*.3-14)}l${(sg*1.5).toFixed(1)} 10`;});
-    A('shorts','d',`M${P(c-ww,wy)}L${P(c+ww,wy)}Q${P(c+ww+4,wy+14)} ${P(...pts[1].o)}L${P(...pts[1].i)}L${P(c+2,wy+30)}L${P(c-2,wy+30)}L${P(...pts[-1].i)}L${P(...pts[-1].o)}Q${P(c-ww-4,wy+14)} ${P(c-ww,wy)}Z`);
-    A('sFold','d',fold+`M${P(c,wy+6)}V${(wy+28).toFixed(1)}`);A('band','d',`M${P(c-ww,wy-2)}h${(2*ww).toFixed(1)}v6h-${(2*ww).toFixed(1)}Z`);}
-  A('legDef','d',ld);A('shoeL','transform',`translate(${(c-st).toFixed(1)} 401)`);A('shoeR','transform',`translate(${(c+st).toFixed(1)} 401)`);A('shadow','rx',(st+44).toFixed(1));
-  // arms (IK)
-  let ad='';[-1,1].forEach(sg=>{const sx=c+sg*(S-9),hx2=c+sg*g,e=ik(sx,sy,hx2,by,l1,l2,sg,2-1.7*k),L=sg<0?'L':'R';
-    const bic=5+8*m,tri=2+3*m;A('ua'+L,'d',limb(sx,sy,e[0],e[1],20+12*m,13+5*m,sg<0?bic:tri,sg<0?tri:bic));
-    A('fa'+L,'d',limb(e[0],e[1],hx2,by,15+5*m,10+3*m,sg<0?2+2*m:3+4*m,sg<0?3+4*m:2+2*m));
-    A('dl'+L,'cx',(sx-sg*1).toFixed(1));A('dl'+L,'cy',(sy+3).toFixed(1));A('dl'+L,'rx',(11+7*m).toFixed(1));A('dl'+L,'ry',(13+4*m).toFixed(1));
-    A('fs'+L,'cx',hx2.toFixed(1));A('fs'+L,'cy',by.toFixed(1));A('fs'+L,'rx',(7.5+2*m).toFixed(1));A('fs'+L,'ry',(8.5+2*m).toFixed(1));
-    const ux=e[0]-sx,uy=e[1]-sy,ul=Math.hypot(ux,uy)||1,nx=-uy/ul*sg*-1,ny=ux/ul*sg*-1;
-    ad+=`M${P(sx+ux*.3+nx*4,sy+uy*.3+ny*4)}Q${P(sx+ux*.55+nx*(7+4*m),sy+uy*.55+ny*(7+4*m))} ${P(sx+ux*.85+nx*3,sy+uy*.85+ny*3)}`;});
-  A('armDef','d',ad);
-  // bar with whip
-  const age=clock-tw,D=(.6+side/28)*(calm?1:1+.55*Math.sin(17*age)*Math.exp(-3.5*age)),f=x=>{const u=Math.max(0,(Math.abs(x-c)-g)/(184-g));return by+D*u*u;};
-  let bp='';for(let x=66;x<=434;x+=23)bp+=(bp?'L':'M')+P(x,f(x));A('barP','d',bp);A('barH','d',bp.replace(/(\d+\.\d) (\d+\.\d)/g,(z,a,b)=>a+' '+(b-1.6).toFixed(1)));
-  const aL=-Math.atan((f(150)-f(168))/18)*57.3,aR=Math.atan((f(350)-f(332))/18)*57.3;
-  A('sideL','transform',`translate(0 ${(f(159)-151).toFixed(2)}) rotate(${aL.toFixed(2)} 159 151)`);A('sideR','transform',`translate(0 ${(f(341)-151).toFixed(2)}) rotate(${aR.toFixed(2)} 341 151)`);
-  if(running&&!calm)requestAnimationFrame(frame);}
-new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}running=v;}).observe(stage);
-requestAnimationFrame(frame);
+// ---- hero embers (canvas) ----
+{const cv=document.getElementById('embers');if(cv&&!calm){const cx=cv.getContext('2d');let W,H,ps=[],on=true;
+  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=cv.width=r.width*d;H=cv.height=r.height*d;};fit();addEventListener('resize',fit);
+  const spawn=()=>({x:W*(.2+Math.random()*.6),y:H*(.75+Math.random()*.3),vx:(Math.random()-.5)*.4,vy:-(.4+Math.random()*1.1),r:.6+Math.random()*2.2,l:0,L:160+Math.random()*220});
+  for(let i=0;i<70;i++){const p=spawn();p.l=Math.random()*p.L;ps.push(p);}
+  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(cv);
+  function tick(){if(!on)return;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    for(const p of ps){p.l++;p.x+=p.vx+Math.sin((p.l+p.y)*.02)*.3;p.y+=p.vy;const a=Math.sin(Math.PI*p.l/p.L);
+      const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,170,90,${a})`);g.addColorStop(.4,`rgba(255,65,34,${a*.6})`);g.addColorStop(1,'rgba(255,65,34,0)');
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,7);cx.fill();if(p.l>p.L)Object.assign(p,spawn());}
+    requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);}}
 
 {const mb=document.getElementById('mbtn'),nv=document.getElementById('nav');mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';};nv.querySelectorAll('.lk a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='☰';}));}
 const nav=document.getElementById('nav'),fill=document.querySelector('#meter .fill'),plate=document.querySelector('#meter svg');
@@ -482,8 +356,8 @@ if(window.gsap&&window.ScrollTrigger&&!calm){
   if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70})}}));}
   gsap.from('.hero .rv',{y:60,opacity:0,duration:1,stagger:.12,ease:'power4.out'});
-  gsap.from('.lift',{scale:.85,opacity:0,duration:1.2,ease:'back.out(1.6)'});
-  gsap.to('.lift',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.hlogo',{scale:.8,opacity:0,filter:'blur(12px)',duration:1.6,ease:'power3.out'});
+  gsap.to('.hlogo',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});gsap.to('.hbg',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.utils.toArray('.band .rv, footer').forEach(el=>{if(el.closest('.hero'))return;
     gsap.from(el,{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
   gsap.from('.quote h2',{scale:.8,scrollTrigger:{trigger:'.quote',start:'top 85%',end:'center center',scrub:true}});
@@ -491,7 +365,7 @@ if(window.gsap&&window.ScrollTrigger&&!calm){
   ScrollTrigger.matchMedia({'(min-width: 900px)':()=>{
     const sec=document.getElementById('line');sec.classList.add('pinned');
     const tw=gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
-    gsap.utils.toArray('.st').forEach(c=>gsap.from(c.querySelector('svg'),{rotate:-30,scale:.5,scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 90%',end:'left 50%',scrub:true}}));
+    gsap.utils.toArray('.st').forEach(c=>gsap.from(c.querySelector('.sp'),{scale:.85,opacity:.3,scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 90%',end:'left 50%',scrub:true}}));
     return()=>{sec.classList.remove('pinned');gsap.set(tr,{clearProps:'x'})};
   }});
 }
