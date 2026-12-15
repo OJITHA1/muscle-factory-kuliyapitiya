@@ -124,7 +124,21 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 .modal{position:fixed;inset:0;z-index:90;background:#07070ae8;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
 .mbox{position:relative;width:min(1100px,100%);max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;background:#17171b;border-radius:24px;display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #ffffff14}
 .mdemo{background:radial-gradient(ellipse at 50% 75%,#ff412226,transparent 65%),#111114;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:center}
-.mdemo svg{width:100%;aspect-ratio:330/260}.mph{aspect-ratio:16/7;border-radius:14px;background:#222 center/cover;animation:kb 18s ease-in-out infinite alternate;box-shadow:inset 0 -40px 40px -20px #111114}
+.mdemo svg{width:100%;aspect-ratio:330/260}.jph{display:flex;justify-content:center;background:#0b0b0d;border-radius:14px;overflow:hidden}
+.jph>img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;animation:kb 18s ease-in-out infinite alternate}
+.jw{position:relative;display:inline-block;line-height:0}.jw img{display:block;max-width:100%;max-height:min(46vh,420px);width:auto;height:auto}
+.jm{position:absolute;width:0;height:0;opacity:0;animation:jin .5s ease-out var(--d) forwards}
+.jm i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:3px solid var(--c);background:#000b;color:#fff;font:700 13px/20px Barlow,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #0009;transition:transform .3s}
+.jm i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--c);opacity:0}
+.jm.on i{transform:scale(1.3);background:var(--c)}.jm.on i::after{animation:jp 1.4s ease-out infinite}
+.jm.bend{--c:#ff4122}.jm.keep{--c:#2fbf71}
+.jleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.3}.jleg .bend::before,.jleg .keep::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.jleg .bend::before{background:#ff4122}.jleg .keep::before{background:#2fbf71}
+@keyframes jin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes jp{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.jlist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.jlist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#ffffff08;border:1px solid transparent;transition:background .3s,border-color .3s;font-size:14px;line-height:1.35;cursor:default}
+.jlist li i{flex:none;width:22px;height:22px;border-radius:50%;font:700 12px/22px Barlow,sans-serif;font-style:normal;text-align:center;color:#fff}
+.jlist li.bend i{background:#ff4122}.jlist li.keep i{background:#2fbf71}.jlist li b{margin-right:2px}
+.jlist li.on{background:#ffffff14;border-color:#ffffff30}.jlist li span{color:#d9d6d0}
 .prog{height:4px;background:#ffffff14;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);width:0}
 .mctl{display:flex;gap:8px;flex-wrap:wrap}.mctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff26;background:none;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}.mctl button:hover{border-color:var(--red)}
 .minfo{padding:30px 28px}.minfo h3{font-size:clamp(30px,4vw,44px)}.minfo .note{margin:6px 0 12px}
@@ -145,7 +159,7 @@ nav .lk{display:flex;gap:22px;font-weight:600}nav .lk a{text-decoration:none;opa
 </div></section>
 <div class="modal" id="eqModal" hidden role="dialog" aria-modal="true" aria-labelledby="eqName" data-lenis-prevent><div class="mbox" data-lenis-prevent>
   <button class="mx" aria-label="Close">✕</button>
-  <div class="mdemo"><div class="mph" id="eqPh" role="img" aria-label="Photo of the training area"></div><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div><p class="note" style="margin:0">Red dashed line: the path your hands or feet should follow. White dot: where you hold or push.</p>
+  <div class="mdemo"><div class="mph" id="eqPh"></div><svg id="eqDemo" viewBox="40 20 330 260" aria-hidden="true"></svg><div class="prog"><i id="eqBar"></i></div><p class="note" style="margin:0">Red dashed line: the path your hands or feet should follow. White dot: where you hold or push.</p>
     <div class="mctl"><button id="eqPrev">← Previous</button><button id="eqPlay">Pause</button><button id="eqSlow" aria-pressed="false">Slow-mo</button><button id="eqNext">Next →</button></div></div>
   <div class="minfo"><span class="kick" id="eqCat"></span><h3 id="eqName"></h3><p class="note" id="eqAka"></p><div class="mus2" id="eqMus"></div>
     <h4>How to use it</h4><ol id="eqHow"></ol>

@@ -215,6 +215,14 @@ const EX=[
 EX.forEach(e=>{e.find=e.find||null;});
 const PH={lat:'lat',legpress:'legpress',deadlift:'deadlift',squat:'grip',tread:'cardio',bike:'cardio',rower:'floor',curl:'weights',pushdown:'machines',legraise:'pull'},CPH={Back:'lat',Chest:'machines',Shoulders:'pull',Arms:'weights',Legs:'legpress',Core:'pull',Cardio:'cardio'};
 EX.forEach(e=>e.photo='img/'+(PH[e.id]||CPH[e.cat])+'.jpg');
+const JOINTS={"squat": {"img": "j_squat.jpg", "pts": [[51.5, 72, "bend", "Hips: sit back and down"], [50, 88, "bend", "Knees: bend and track over toes"], [51.5, 56, "keep", "Back: stays upright and tight"], [47, 53, "keep", "Elbows: stay up, bar on shoulders"]]}, "bench": {"img": "j_bench.jpg", "pts": [[25, 45, "bend", "Elbows: bend to ~90° as the bar comes down"], [29, 52, "keep", "Shoulder blades: squeezed back, still"], [55, 55, "keep", "Hips: stay on the bench"], [66, 86, "keep", "Feet: flat on the floor"]]}, "curl": {"img": "j_curl.jpg", "pts": [[59, 77, "bend", "Elbows: the only joint that bends"], [54.5, 50, "keep", "Shoulders: don't swing or shrug"], [53.8, 60, "keep", "Wrists: keep straight"]]}, "pushdown": {"img": "j_pushdown.jpg", "pts": [[85, 53, "bend", "Elbows: straighten fully, then return"], [77.5, 35, "keep", "Upper arms: pinned to your sides"], [40, 45, "keep", "Wrists: firm and straight"]]}, "shoulder": {"img": "j_shoulder.jpg", "pts": [[29, 57.5, "bend", "Elbows: straighten to press up"], [77, 57.5, "bend", "Elbows: bend to lower to chin level"], [40.6, 45, "keep", "Shoulders: stay down, away from ears"], [52.5, 66, "keep", "Lower back: no arching"]]}, "tread": {"img": "j_tread.jpg", "pts": [[66, 65, "bend", "Knees: soft bend as you land"], [60, 41.7, "bend", "Elbows: bent ~90°, arms swing"], [43.7, 25, "keep", "Head: tall, eyes forward"], [86, 76, "keep", "Feet: land under your hips"]]}, "rower": {"img": "j_rower.jpg", "pts": [[45, 61.7, "bend", "Elbows: bend last, pull to the ribs"], [80, 78, "bend", "Knees: bend at the catch, push legs first"], [40, 50, "keep", "Back: tall, never rounded"]]}, "legraise": {"img": "j_legraise.jpg", "pts": [[58, 72, "bend", "Hips: the hinge that lifts your legs"], [72.5, 34, "keep", "Knees: straight (bend them to make it easier)"], [50.6, 14, "keep", "Arms: straight, grip tight"], [50, 52, "keep", "Core: braced, no swinging"]]}, "lat": {"img": "lat.jpg", "pts": [[14.7, 51.7, "bend", "Elbows: drive down to your back pockets"], [86.7, 51.7, "bend", "Elbows: bend as the bar comes down"], [38, 39, "keep", "Shoulder blades: squeeze down"], [50, 80, "keep", "Torso: still, slight lean back"]]}, "legpress": {"img": "legpress.jpg", "pts": [[48.5, 47, "bend", "Knees: bend to ~90°, never lock"], [33, 72, "bend", "Hips: bend, but stay on the seat"], [63, 44, "keep", "Feet: whole foot on the plate"], [27, 44, "keep", "Back: pressed into the pad"]]}, "deadlift": {"img": "deadlift.jpg", "pts": [[53.6, 18, "bend", "Knees: bend so shins touch the bar"], [39.5, 46.5, "keep", "Arms: straight, they don't pull"], [49, 58, "keep", "Bar: over the middle of your feet"]]}};
+function jointsHTML(e){const j=JOINTS[e.id];if(!j)return `<div class="jph"><img src="${e.photo}" alt=""></div>`;
+  return `<div class="jph"><div class="jw"><img src="img/${j.img}" alt="Person doing ${e.name}">`+j.pts.map((p,i)=>`<span class="jm ${p[2]}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;--d:${(.2+i*.25).toFixed(2)}s"><i>${i+1}</i></span>`).join('')+`</div></div>`
+    +`<ol class="jlist">`+j.pts.map((p,i)=>{const [part,...rest]=p[3].split(':');return `<li class="${p[2]}" data-i="${i}"><i>${i+1}</i><span><b>${part}</b>${rest.join(':')}</span></li>`}).join('')+`</ol>`
+    +`<p class="jleg"><span class="bend">Bends / moves</span><span class="keep">Stays still</span><span>Photo: Unsplash</span></p>`;}
+let jT=0;function jCycle(){clearInterval(jT);const box=document.getElementById('eqPh');if(!box)return;const ms=[...box.querySelectorAll('.jm')],ls=[...box.querySelectorAll('.jlist li')];if(!ms.length)return;let k=0;
+  const go=()=>{ms.forEach((m,i)=>m.classList.toggle('on',i===k));ls.forEach((l,i)=>l.classList.toggle('on',i===k));k=(k+1)%ms.length;};go();jT=setInterval(go,2200);
+  ls.forEach((l,i)=>l.onmouseenter=()=>{clearInterval(jT);k=i;go();});}
 window.MF_EX=EX;
 
 // contact point that the path follows: hands by default, feet for leg machines
@@ -269,7 +277,7 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(!paused)
   document.getElementById('eqBar').style.width=(p*100).toFixed(1)+'%';
   raf=requestAnimationFrame(loop);}
 function fill(e){me=e;const $=id=>document.getElementById(id);
-  $('eqCat').textContent=e.cat+' · '+e.level;$('eqPh').style.backgroundImage=`url(${e.photo})`;$('eqName').textContent=e.name;$('eqAka').textContent='Also called: '+e.aka;
+  $('eqCat').textContent=e.cat+' · '+e.level;$('eqPh').innerHTML=jointsHTML(e);jCycle();$('eqName').textContent=e.name;$('eqAka').textContent='Also called: '+e.aka;
   $('eqMus').innerHTML=e.muscles.map(m=>`<span>${m}</span>`).join('');
   $('eqHow').innerHTML=e.how.map(s=>`<li>${s}</li>`).join('');$('eqTips').innerHTML=e.tips.map(s=>`<li>${s}</li>`).join('');
   $('eqAvoid').innerHTML=e.avoid.map(s=>`<li>${s}</li>`).join('');$('eqSets').textContent=e.sets;
@@ -277,7 +285,7 @@ function fill(e){me=e;const $=id=>document.getElementById(id);
 function openEx(id,from){const e=EX.find(x=>x.id===id);if(!e)return;opener=from||document.activeElement;fill(e);md.hidden=false;document.body.style.overflow='hidden';
   paused=calm;document.getElementById('eqPlay').textContent=paused?'Play':'Pause';cancelAnimationFrame(raf);lastT=performance.now();raf=requestAnimationFrame(loop);
   md.querySelector('.mx').focus();}
-function close(){md.hidden=true;document.body.style.overflow='';cancelAnimationFrame(raf);if(opener&&opener.focus)opener.focus();}
+function close(){clearInterval(jT);md.hidden=true;document.body.style.overflow='';cancelAnimationFrame(raf);if(opener&&opener.focus)opener.focus();}
 window.MF_openEx=openEx;
 md.addEventListener('click',ev=>{if(ev.target===md||ev.target.closest('.mx'))close();});
 document.addEventListener('keydown',ev=>{if(md.hidden)return;if(ev.key==='Escape')close();if(ev.key==='ArrowRight')step(1);if(ev.key==='ArrowLeft')step(-1);});
